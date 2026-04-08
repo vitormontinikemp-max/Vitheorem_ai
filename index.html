@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/Nf1P8Bqn/VI.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VITheorem AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/jsxgraph/distrib/jsxgraph.css" />
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/jsxgraph/distrib/jsxgraphcore.js"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script>
+      window.MathJax = {
+  tex: {
+    inlineMath: [
+      ['$', '$'],
+      ['\\(', '\\)']
+    ],
+    displayMath: [
+      ['$$', '$$'],
+      ['\\[', '\\]']
+    ],
+    processEscapes: true,
+    processEnvironments: true, // \begin{...}
+    packages: {
+      '[+]': ['ams', 'base', 'html']
+    }
+  },
+  options: {
+    enableMenu: false,
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+  },
+  loader: {
+    load: ['[tex]/ams']
+  }
+};
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="lang-control">
+            <button id="lang-btn" class="btn-secondary">EN | PT</button>
+        </div>
+        
+        <header>
+            <img src="https://i.postimg.cc/Nf1P8Bqn/VI.png" alt="Logo" class="header-logo">
+            
+            <h1>VITheorem AI(Beta)</h1> 
+            
+            <p class="subtitle">Your Mathematical Expression Analysis Engine.</p>
+        </header>
+
+        
+
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+
+        <div class="lateral-menu" id="lateral-menu">
+            <div class="lateral-menu-header">
+                <span class="lateral-menu-title">Menu</span>
+                <button class="lateral-menu-close" id="menu-close">✕</button>
+            </div>
+            <div class="lateral-menu-items">
+                <div class="lateral-menu-item" onclick="toggleCalculator()">
+                    <h4>Calculator</h4>
+                    <button id="calc-toggle-btn" class="btn-secondary">📱</button>
+                    
+                </div>
+                <div class="lateral-menu-item" onclick="toggleMaterias()">
+                    <h4>Subjects</h4>
+                    <button id="materias-btn" class="btn-secondary">📖</button>
+                    
+                </div>
+                <div class="lateral-menu-item" onclick="toggleHelp()">
+                    <h4>Help</h4>
+                    <button id="help-btn" class="btn-secondary">❓</button>
+                    
+                </div>
+                <div class="lateral-menu-item" onclick="toggleVIBoard()">
+                    <h4>VIBoard</h4>
+                    <button id="vi-board-btn" class="btn-secondary">📊</button>
+                </div>
+                <div>
+                    <div class="lateral-menu-item" onclick="window.location.href='https://vitlibrary.netlify.app/'">
+                        <h4>Library</h4>
+                        <button id="library-btn" class="btn-secondary">📚</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        
+        <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const lateralMenu = document.getElementById('lateral-menu');
+        const menuClose = document.getElementById('menu-close');
+
+        menuToggle.addEventListener('click', () => {
+            lateralMenu.classList.add('active');
+        });
+
+        menuClose.addEventListener('click', () => {
+            lateralMenu.classList.remove('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!lateralMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                lateralMenu.classList.remove('active');
+            }
+        });
+
+        
+        </script>
+        
+
+        
+
+        <div id="mini-calculator" class="hidden">
+            <div class="calc-container">
+                <input type="text" id="calc-display" readonly placeholder="0">
+                <div class="calc-grid">
+                    <button class="sc" onclick="calcInput('sin(')">sin</button>
+                    <button class="sc" onclick="calcInput('cos(')">cos</button>
+                    <button class="sc" onclick="calcInput('tan(')">tan</button>
+                    <button class="sc" onclick="calcInput('log10(')">log₁₀</button>
+                    <button class="op" onclick="calcClear()" id="c">C</button>
+
+                    <button class="sc" onclick="calcInput('ln(')">ln</button>
+                    <button class="sc" onclick="calcInput('exp(')">eˣ</button>
+                    <button class="sc" onclick="calcInput('log(')">log(b,x)</button>
+                    <button class="sc" onclick="calcInput(',')">,</button>
+                    <button class="op" onclick="calcInput('/')">÷</button>
+
+                    <button class="sc" onclick="calcInput('√(')">√</button>
+                    <button class="sc" onclick="calcInput('(')">(</button>
+                    <button class="sc" onclick="calcInput(')')">)</button>
+                    <button class="sc" onclick="calcInput('**')">xʸ</button>
+                    <button class="op" onclick="calcInput('*')">×</button>
+
+                    <button onclick="calcInput('7')">7</button>
+                    <button onclick="calcInput('8')">8</button>
+                    <button onclick="calcInput('9')">9</button>
+                    <button class="sc" onclick="calcInput('π')">π</button>
+                    <button class="op" onclick="calcInput('-')">-</button>
+
+                    <button onclick="calcInput('4')">4</button>
+                    <button onclick="calcInput('5')">5</button>
+                    <button onclick="calcInput('6')">6</button>
+                    <button onclick="calcInput('.')">.</button>
+                    <button class="op" onclick="calcInput('+')">+</button>
+
+                    <button onclick="calcInput('1')">1</button>
+                    <button onclick="calcInput('2')">2</button>
+                    <button onclick="calcInput('3')">3</button>
+                    <button onclick="calcInput('0')">0</button>
+                    <button onclick="calcResult()" class="btn-equal" id="igual">=</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="input-section">
+            <div class="input-group">
+                <textarea id="expression-input" placeholder="^_^" rows="4" cols="20"></textarea>
+                <button id="magic-btn">Analyze</button>
+            </div>
+
+            <div id="math-keyboard" class="keyboard-container hidden">
+                <div class="symbol-grid">
+                 <!-- Basic Operations -->
+<h2>Basic Operations</h2>
+<button type="button" class="kb-btn op" onmousedown="insert(' + ')">+</button>
+<button type="button" class="kb-btn op" onmousedown="insert(' - ')">−</button>
+<button type="button" class="kb-btn op" onmousedown="insert(' × ')">×</button>
+<button type="button" class="kb-btn op" onmousedown="insert(' ÷ ')">÷</button>
+<button type="button" class="kb-btn op" onmousedown="insert('^▢')">^</button>
+<button type="button" class="kb-btn op" onmousedown="insert('!')">!</button>
+
+<!-- Comparison -->
+<h2>Comparison</h2>
+<button type="button" class="kb-btn" onmousedown="insert(' = ')">=</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ≠ ')">≠</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ≈ ')">≈</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ≡ ')">≡</button>
+<button type="button" class="kb-btn" onmousedown="insert(' < ')">&lt;</button>
+<button type="button" class="kb-btn" onmousedown="insert(' > ')">&gt;</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ≤ ')">≤</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ≥ ')">≥</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ≪ ')">≪</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ≫ ')">≫</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ∝ ')">∝</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ± ')">±</button>
+
+<!-- Algebra -->
+<h2>Algebra</h2>
+<button type="button" class="kb-btn" onmousedown="insert('²')">x²</button>
+<button type="button" class="kb-btn" onmousedown="insert('³')">x³</button>
+<button type="button" class="kb-btn" onmousedown="insert('⁻¹')">x⁻¹</button>
+<button type="button" class="kb-btn" onmousedown="insert('√(▢)')">√</button>
+<button type="button" class="kb-btn" onmousedown="insert('∛(▢)')">∛</button>
+<button type="button" class="kb-btn" onmousedown="insert('|▢|')">|x|</button>
+<button type="button" class="kb-btn" onmousedown="insert('⌊▢⌋')">⌊x⌋</button>
+<button type="button" class="kb-btn" onmousedown="insert('⌈▢⌉')">⌈x⌉</button>
+<button type="button" class="kb-btn" onmousedown="insert('mod(▢)')">mod</button>
+
+<!-- Functions -->
+<h2>Functions</h2>
+<button type="button" class="kb-btn" onmousedown="insert('round(▢)')">round</button>
+<button type="button" class="kb-btn" onmousedown="insert('exp(▢)')">exp</button>
+<button type="button" class="kb-btn" onmousedown="insert('random(▢)')">rand</button>
+<button type="button" class="kb-btn" onmousedown="insert('sign(▢)')">sign</button>
+
+<!-- Trigonometry -->
+<h2>Trigonometry</h2>
+<button type="button" class="kb-btn" onmousedown="insert('sin(▢)')">sin</button>
+<button type="button" class="kb-btn" onmousedown="insert('cos(▢)')">cos</button>
+<button type="button" class="kb-btn" onmousedown="insert('tan(▢)')">tan</button>
+<button type="button" class="kb-btn" onmousedown="insert('csc(▢)')">csc</button>
+<button type="button" class="kb-btn" onmousedown="insert('sec(▢)')">sec</button>
+<button type="button" class="kb-btn" onmousedown="insert('cot(▢)')">cot</button>
+<button type="button" class="kb-btn" onmousedown="insert('sin⁻¹(▢)')">sin⁻¹</button>
+<button type="button" class="kb-btn" onmousedown="insert('cos⁻¹(▢)')">cos⁻¹</button>
+<button type="button" class="kb-btn" onmousedown="insert('tan⁻¹(▢)')">tan⁻¹</button>
+<button type="button" class="kb-btn" onmousedown="insert('sinh(▢)')">sinh</button>
+<button type="button" class="kb-btn" onmousedown="insert('cosh(▢)')">cosh</button>
+<button type="button" class="kb-btn" onmousedown="insert('tanh(▢)')">tanh</button>
+<button type="button" class="kb-btn" onmousedown="insert('°')">°</button>
+
+<!-- Calculus 1 -->
+<h2>Calculus 1</h2>
+<button type="button" class="kb-btn calc" onmousedown="insert('lim_{x→▢} ▢')">lim</button>
+<button type="button" class="kb-btn calc" onmousedown="insert('d/dx(▢)')">d/dx</button>
+<button type="button" class="kb-btn calc" onmousedown="insert('f\'(x)')">f'(x)</button>
+<button type="button" class="kb-btn calc" onmousedown="insert('∫ ▢ d▢')">∫</button>
+<button type="button" class="kb-btn calc" onmousedown="insert('∫_{▢}^{▢} ▢ d▢')">∫ₐᵇ</button>
+<button type="button" class="kb-btn calc" onmousedown="insert('∞')">∞</button>
+<button type="button" class="kb-btn calc" onmousedown="insert('→')">→</button>
+<button type="button" class="kb-btn calc" onmousedown="insert('Δ')">Δ</button>
+<button type="button" class="kb-btn calc" onmousedown="insert('∂')">∂</button>
+
+<!-- Logarithms -->
+<h2>Logarithms</h2>
+<button type="button" class="kb-btn" onmousedown="insert('log(▢)')">log</button>
+<button type="button" class="kb-btn" onmousedown="insert('ln(▢)')">ln</button>
+<button type="button" class="kb-btn" onmousedown="insert('log₂(▢)')">log₂</button>
+<button type="button" class="kb-btn" onmousedown="insert('e^▢')">eˣ</button>
+<button type="button" class="kb-btn" onmousedown="insert('10^▢')">10ˣ</button>
+
+<!-- Constants -->
+<h2>Constants</h2>
+<button type="button" class="kb-btn grk" onmousedown="insert('π')">π</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('e')">e</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('i')">i</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('∞')">∞</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('φ')">φ</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('γ')">γ</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('ε')">ε</button>
+
+<!-- Greek Letters -->
+<h2>Greek Letters</h2>
+<button type="button" class="kb-btn grk" onmousedown="insert('α')">α</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('β')">β</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('γ')">γ</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('δ')">δ</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('ε')">ε</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('ζ')">ζ</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('η')">η</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('θ')">θ</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('ι')">ι</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('κ')">κ</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('λ')">λ</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('μ')">μ</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('ν')">ν</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('ξ')">ξ</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('π')">π</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('ρ')">ρ</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('σ')">σ</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('τ')">τ</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('φ')">φ</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('χ')">χ</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('ψ')">ψ</button>
+<button type="button" class="kb-btn grk" onmousedown="insert('ω')">ω</button>
+
+<!-- Sets -->
+<h2>Sets</h2>
+<button type="button" class="kb-btn" onmousedown="insert(' ∈ ')">∈</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ∉ ')">∉</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ⊂ ')">⊂</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ⊆ ')">⊆</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ∪ ')">∪</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ∩ ')">∩</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ∅ ')">∅</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ℕ ')">ℕ</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ℤ ')">ℤ</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ℚ ')">ℚ</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ℝ ')">ℝ</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ℂ ')">ℂ</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ⊃ ')">⊃</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ⊇ ')">⊇</button>
+
+<!-- Matrices (Simple) -->
+<h2>Matrices</h2>
+<button type="button" class="kb-btn matrix" onmousedown="insert('[▢  ▢][▢  ▢]')">2×2</button>
+<button type="button" class="kb-btn matrix" onmousedown="insert('det(▢)')">det</button>
+<button type="button" class="kb-btn matrix" onmousedown="insert('transpose(▢)')">T</button>
+<button type="button" class="kb-btn matrix" onmousedown="insert('inverse(▢)')">A⁻¹</button>
+<button type="button" class="kb-btn matrix" onmousedown="insert('trace(▢)')">tr</button>
+<button type="button" class="kb-btn matrix" onmousedown="insert('I')">I</button>
+
+<!-- Brackets -->
+<h2>Brackets</h2>
+<button type="button" class="kb-btn" onmousedown="insert('(▢)')">( )</button>
+<button type="button" class="kb-btn" onmousedown="insert('[▢]')">[ ]</button>
+<button type="button" class="kb-btn" onmousedown="insert('{▢}')">{ }</button>
+<button type="button" class="kb-btn" onmousedown="insert('|▢|')">| |</button>
+<button type="button" class="kb-btn" onmousedown="insert('⟨▢⟩')">⟨ ⟩</button>
+<button type="button" class="kb-btn" onmousedown="insert('⌈▢⌉')">⌈ ⌉</button>
+<button type="button" class="kb-btn" onmousedown="insert('⌊▢⌋')">⌊ ⌋</button>
+
+<!-- Logic -->
+<h2>Logic</h2>
+<button type="button" class="kb-btn" onmousedown="insert(' ∧ ')">∧</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ∨ ')">∨</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ¬ ')">¬</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ⇒ ')">⇒</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ⇔ ')">⇔</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ∀ ')">∀</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ∃ ')">∃</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ⊕ ')">⊕</button>
+
+<!-- Geometry & Misc -->
+<h2>Geometry & Misc</h2>
+<button type="button" class="kb-btn" onmousedown="insert(' ∠ ')">∠</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ⊥ ')">⊥</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ∥ ')">∥</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ∼ ')">∼</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ≅ ')">≅</button>
+<button type="button" class="kb-btn" onmousedown="insert(' ° ')">°</button>
+<button type="button" class="kb-btn" onmousedown="insert(' % ')">%</button>
+<button type="button" class="kb-btn" onmousedown="insert(' • ')">•</button>
+<button type="button" class="kb-btn" onmousedown="insert(' … ')">…</button>         
+                </div>
+            </div>
+        </div>
+
+        <div id="materias-container" class="hidden help-card">
+            <input type="radio" id="materia-pt" name="materia-lang" checked style="display:none;">
+            <input type="radio" id="materia-en" name="materia-lang" style="display:none;">
+
+            <div class="lang-switch-materias">
+                <label for="materia-pt">PT</label>
+                <label for="materia-en">EN</label>
+            </div>
+
+            <div class="help-header">
+                <h3 id="materia-titulo">
+                    <span class="txt-pt">📖 Conteúdos</span>
+                    <span class="txt-en">📖 Contents</span>
+                </h3>
+                
+                <select id="materia-selector-pt" class="lang-dropdown txt-pt">
+                    <option value="">Selecione um tópico...</option>
+                    <option value="1">1. Números e Expressões</option>
+                    <option value="2">2. Equações e Inequações</option>
+                    <option value="3">3. Funções e Gráficos</option>
+                    <option value="4">4. Sequências e Séries</option>
+                    <option value="5">5. Trigonometria</option>
+                    <option value="6">6. Geometria Analítica</option>
+                    <option value="7">7. Geometria Plana</option>
+                    <option value="8">8. Geometria Espacial</option>
+                    <option value="9">9. Matrizes e Determinantes</option>
+                    <option value="10">10. Combinatória e Probabilidade</option>
+                    <option value="11">11. Conjuntos e Lógica</option>
+                </select>
+
+                <select id="materia-selector-en" class="lang-dropdown txt-en">
+                    <option value="">Select a topic...</option>
+                    <option value="1">1. Numbers & Expressions</option>
+                    <option value="2">2. Equations & Inequalities</option>
+                    <option value="3">3. Functions & Graphs</option>
+                    <option value="4">4. Sequences & Series</option>
+                    <option value="5">5. Trigonometry</option>
+                    <option value="6">6. Analytic Geometry</option>
+                    <option value="7">7. Plane Geometry</option>
+                    <option value="8">8. Spatial Geometry</option>
+                    <option value="9">9. Matrices & Determinants</option>
+                    <option value="10">10. Combinatorics & Probability</option>
+                    <option value="11">11. Sets & Logic</option>
+                </select>
+            </div>
+
+            <div id="materia-corpo" class="help-content math-display">
+                <p class="txt-pt" style="text-align: center;">Escolha um tópico.</p>
+                <p class="txt-en" style="text-align: center;">Choose a topic.</p>
+            </div>
+        </div>
+
+        <div id="help-container" class="hidden help-card">
+    <div id="content-pt" class="help-text" style="display: none;">
+        <h3 class="guide-title">- Guia -</h3>
+        
+        <div class="help-section">
+            <p><strong>🎯 Como usar:</strong> Digite apenas a expressão matemática, sem frases.</p>
+            <p><code>x^2 - 4 = 0</code> ✔️</p>
+            <p><code>Como resolver x² - 4?</code> ❌</p>
+        </div>
+        
+        <div class="help-section">
+            <p><strong>⚡ Entrada direta:</strong> O sistema entende automaticamente o que você quer.</p>
+            <p><code>x^2 + 5x + 6</code></p>
+            <p><code>sin(x)</code></p>
+            <p><code>∫ x^2 dx</code></p>
+            <p><code>lim x→0 sin(x)/x</code></p>
+        </div>
+        
+        <div class="help-section">
+            <p><strong>📉 Gráficos Automáticos:</strong> Qualquer expressão com <code>x</code> gera um gráfico automaticamente.</p>
+        </div>
+        
+        <div class="help-section">
+            <p><strong>🧠 Detecção Inteligente:</strong> O sistema identifica automaticamente:</p>
+            <p>• Álgebra</p>
+            <p>• Cálculo (derivadas, integrais, limites)</p>
+            <p>• Trigonometria</p>
+        </div>
+        
+        <div class="help-section">
+            <p><strong>⚠️ Dicas importantes:</strong></p>
+            <p>• Use <code>^</code> para potência → <code>x^2</code></p>
+            <p>• Use <code>*</code> para multiplicação → <code>2*x</code></p>
+            <p>• Use <code>()</code> para organizar expressões</p>
+        </div>
+        
+        <div class="philosophy">
+            <strong>🎓 Foco no Aprendizado:</strong> O sistema resolve e mostra o caminho matemático automaticamente.
+        </div>
+    </div>
+
+    <div id="content-en" class="help-text" style="display: block;">
+        <h3 class="guide-title">- Guide -</h3>
+        
+        <div class="help-section">
+            <p><strong>🎯 How to use:</strong> Type only the mathematical expression, no full sentences.</p>
+            <p><code>x^2 - 4 = 0</code> ✔️</p>
+            <p><code>How do I solve x² - 4?</code> ❌</p>
+        </div>
+        
+        <div class="help-section">
+            <p><strong>⚡ Direct Input:</strong> The system automatically understands your intent.</p>
+            <p><code>x^2 + 5x + 6</code></p>
+            <p><code>sin(x)</code></p>
+            <p><code>∫ x^2 dx</code></p>
+            <p><code>lim x→0 sin(x)/x</code></p>
+        </div>
+        
+        <div class="help-section">
+            <p><strong>📉 Automatic Graphs:</strong> Any expression containing <code>x</code> generates a plot.</p>
+        </div>
+        
+        <div class="help-section">
+            <p><strong>🧠 Smart Detection:</strong> The system automatically detects:</p>
+            <p>• Algebra</p>
+            <p>• Calculus (derivatives, integrals, limits)</p>
+            <p>• Trigonometry</p>
+        </div>
+        
+        <div class="help-section">
+            <p><strong>⚠️ Important tips:</strong></p>
+            <p>• Use <code>^</code> for powers → <code>x^2</code></p>
+            <p>• Use <code>*</code> for multiplication → <code>2*x</code></p>
+            <p>• Use <code>()</code> to structure expressions</p>
+        </div>
+        
+        <div class="philosophy">
+            <strong>🎓 Learning Focus:</strong> The system solves and shows the mathematical steps automatically.
+        </div>
+    </div>
+</div>
+        
+        <div id="result-card" class="hidden">
+            <div class="loader" id="loader">Processing expression...</div>
+            <div id="ai-response-content"></div>
+        </div>
+    
+        <div id="graph-container" class="hidden">
+            <div id="box" class="jxgbox" style="width:100%; height:300px; border-radius: 12px; border: 1px solid var(--border-color);"></div>
+        </div>
+    </div>
+
+    
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

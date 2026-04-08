@@ -1,0 +1,1727 @@
+[
+  {
+    "id": "integral_exponential",
+    "match": ["∫e^xdx", "∫ e^x dx", "integrate e^x", "integral of e^x", "∫exp(x)dx", "∫ e^{x} dx", "∫ exp(x) dx"],
+    "type": "integral",
+    "hint": "∫e^x dx = e^x + C",
+    "priority": 10,
+    "steps": [
+      "Step 1: Recognize standard exponential form ∫e^x dx",
+      "Step 2: Apply rule: ∫e^x dx = e^x + C",
+      "Step 3: Add constant of integration",
+      "RESPOSTA: $$ \\int e^x dx = e^x + C $$"
+    ],
+    "example": "∫ e^x dx = e^x + C"
+  },
+  {
+    "id": "integral_exponential_ax",
+    "match": ["∫e^(ax)dx", "∫ e^{ax} dx", "integrate e^(ax)", "∫exp(ax)dx", "∫ e^{2x} dx", "∫ e^{3x} dx"],
+    "type": "integral",
+    "hint": "∫e^{ax} dx = (1/a)e^{ax} + C",
+    "priority": 10,
+    "steps": [
+      "Step 1: Identify coefficient 'a' in exponent",
+      "Step 2: Apply formula: ∫e^{ax} dx = (1/a)e^{ax} + C",
+      "Step 3: Simplify if possible",
+      "RESPOSTA: $$ \\int e^{ax} dx = \\frac{1}{a} e^{ax} + C $$"
+    ],
+    "example": "∫ e^{2x} dx = (1/2)e^{2x} + C"
+  },
+  {
+    "id": "derivative_exponential",
+    "match": ["d/dx e^x", "derivative of e^x", "d/dx exp(x)", "d(e^x)/dx", "derivative e^x", "diferenciar e^x"],
+    "type": "derivative",
+    "hint": "d/dx[e^x] = e^x",
+    "priority": 10,
+    "steps": [
+      "Step 1: Recognize exponential function e^x",
+      "Step 2: Apply derivative rule: d/dx[e^x] = e^x",
+      "Step 3: No simplification needed",
+      "RESPOSTA: $$ \\frac{d}{dx}[e^x] = e^x $$"
+    ],
+    "example": "d/dx e^x = e^x"
+  },
+  {
+    "id": "derivative_exponential_ax",
+    "match": ["d/dx e^(ax)", "derivative of e^(ax)", "d(e^(ax))/dx", "d/dx e^{2x}", "derivative e^{2x}"],
+    "type": "derivative",
+    "hint": "d/dx[e^{ax}] = a·e^{ax}",
+    "priority": 10,
+    "steps": [
+      "Step 1: Identify coefficient 'a' in exponent",
+      "Step 2: Apply chain rule: d/dx[e^{ax}] = a·e^{ax}",
+      "Step 3: Simplify result",
+      "RESPOSTA: $$ \\frac{d}{dx}[e^{ax}] = a e^{ax} $$"
+    ],
+    "example": "d/dx e^{2x} = 2e^{2x}"
+  },
+  {
+    "id": "limit_sin_x_over_x",
+    "match": ["sin(x)/x", "sin x / x", "lim sin(x)/x", "limit sin(x)/x", "lim_{x→0} sin(x)/x", "limite sin(x)/x"],
+    "type": "limit",
+    "hint": "lim_{x→0} sin(x)/x = 1",
+    "priority": 10,
+    "steps": [
+      "Step 1: Recognize fundamental trigonometric limit",
+      "Step 2: Apply known result: lim_{x→0} sin(x)/x = 1",
+      "Step 3: No further simplification needed",
+      "RESPOSTA: $$ \\lim_{x \\to 0} \\frac{\\sin x}{x} = 1 $$"
+    ],
+    "example": "lim_{x→0} sin(x)/x = 1"
+  },
+  {
+    "id": "limit_tan_x_over_x",
+    "match": ["tan(x)/x", "tan x / x", "lim tan(x)/x", "limit tan(x)/x", "lim_{x→0} tan(x)/x"],
+    "type": "limit",
+    "hint": "lim_{x→0} tan(x)/x = 1",
+    "priority": 9,
+    "steps": [
+      "Step 1: Rewrite tan x = sin x / cos x",
+      "Step 2: Expression becomes (sin x / cos x)/x = (sin x/x)·(1/cos x)",
+      "Step 3: Apply lim sin x/x = 1 and lim 1/cos x = 1",
+      "Step 4: Multiply results: 1·1 = 1",
+      "RESPOSTA: $$ \\lim_{x \\to 0} \\frac{\\tan x}{x} = 1 $$"
+    ],
+    "example": "lim_{x→0} tan(x)/x = 1"
+  },
+  {
+    "id": "limit_1_cos_x_over_x",
+    "match": ["(1-cos(x))/x", "(1 - cos x)/x", "lim (1-cos(x))/x", "limit (1-cos x)/x"],
+    "type": "limit",
+    "hint": "lim_{x→0} (1-cos x)/x = 0",
+    "priority": 9,
+    "steps": [
+      "Step 1: Use identity: 1 - cos x = 2 sin²(x/2)",
+      "Step 2: Rewrite: 2 sin²(x/2)/x = sin(x/2)·(sin(x/2)/(x/2))",
+      "Step 3: As x→0, sin(x/2)/(x/2) → 1",
+      "Step 4: sin(x/2) → 0, so 0·1 = 0",
+      "RESPOSTA: $$ \\lim_{x \\to 0} \\frac{1 - \\cos x}{x} = 0 $$"
+    ],
+    "example": "lim_{x→0} (1-cos x)/x = 0"
+  },
+  {
+    "id": "limit_1_over_x_x_to_0",
+    "match": ["lim 1/x", "limit 1/x", "lim_{x->0} 1/x", "limit x->0 1/x", "lim_{x→0} 1/x", "limite 1/x quando x tende a 0"],
+    "type": "limit",
+    "hint": "lim_{x→0} 1/x does not exist (∞ from right, -∞ from left)",
+    "priority": 9,
+    "steps": [
+      "Step 1: Check right-hand limit: lim_{x→0⁺} 1/x = +∞",
+      "Step 2: Check left-hand limit: lim_{x→0⁻} 1/x = -∞",
+      "Step 3: Left and right limits are not equal",
+      "Step 4: Since the one-sided limits differ, the two-sided limit does not exist",
+      "RESPOSTA: $$ \\lim_{x \\to 0} \\frac{1}{x} \\text{ does not exist} $$"
+    ],
+    "example": "lim_{x→0} 1/x does not exist"
+  },
+  {
+    "id": "limit_1_cos_x_over_x2",
+    "match": ["(1-cos(x))/x^2", "(1 - cos x)/x²", "lim (1-cos x)/x^2"],
+    "type": "limit",
+    "hint": "lim_{x→0} (1-cos x)/x² = 1/2",
+    "priority": 9,
+    "steps": [
+      "Step 1: Use identity: 1 - cos x = 2 sin²(x/2)",
+      "Step 2: Rewrite: 2 sin²(x/2)/x² = 2·[sin(x/2)/x]²",
+      "Step 3: sin(x/2)/x = (1/2)·[sin(x/2)/(x/2)]",
+      "Step 4: As x→0, sin(x/2)/(x/2) → 1",
+      "Step 5: So expression → 2·(1/2)² = 2·(1/4) = 1/2",
+      "RESPOSTA: $$ \\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac{1}{2} $$"
+    ],
+    "example": "lim_{x→0} (1-cos x)/x² = 1/2"
+  },
+  {
+    "id": "limit_sin_ax_over_x",
+    "match": ["sin(ax)/x", "sin(2x)/x", "sin(3x)/x", "lim sin(ax)/x"],
+    "type": "limit",
+    "hint": "lim_{x→0} sin(ax)/x = a",
+    "priority": 9,
+    "steps": [
+      "Step 1: Rewrite sin(ax)/x = a·[sin(ax)/(ax)]",
+      "Step 2: As x→0, sin(ax)/(ax) → 1",
+      "Step 3: Therefore limit = a·1 = a",
+      "RESPOSTA: $$ \\lim_{x \\to 0} \\frac{\\sin(ax)}{x} = a $$"
+    ],
+    "example": "lim_{x→0} sin(2x)/x = 2"
+  },
+  {
+    "id": "limit_tan_ax_over_x",
+    "match": ["tan(ax)/x", "tan(2x)/x", "tan(3x)/x", "lim tan(ax)/x"],
+    "type": "limit",
+    "hint": "lim_{x→0} tan(ax)/x = a",
+    "priority": 9,
+    "steps": [
+      "Step 1: Rewrite tan(ax)/x = a·[tan(ax)/(ax)]",
+      "Step 2: As x→0, tan(ax)/(ax) → 1",
+      "Step 3: Therefore limit = a·1 = a",
+      "RESPOSTA: $$ \\lim_{x \\to 0} \\frac{\\tan(ax)}{x} = a $$"
+    ],
+    "example": "lim_{x→0} tan(2x)/x = 2"
+  },
+  {
+    "id": "derivative_power_rule_x2",
+    "match": ["d/dx x^2", "derivative of x^2", "d(x^2)/dx", "diferenciar x^2", "derivada de x^2"],
+    "type": "derivative",
+    "hint": "d/dx[x²] = 2x",
+    "priority": 10,
+    "steps": [
+      "Step 1: Identify power n = 2",
+      "Step 2: Apply power rule: d/dx[x^n] = n·x^(n-1)",
+      "Step 3: Substitute n = 2: 2·x^(2-1) = 2x",
+      "RESPOSTA: $$ \\frac{d}{dx}[x^2] = 2x $$"
+    ],
+    "example": "d/dx x^2 = 2x"
+  },
+  {
+    "id": "derivative_power_rule_x3",
+    "match": ["d/dx x^3", "derivative of x^3", "d(x^3)/dx", "derivada de x^3"],
+    "type": "derivative",
+    "hint": "d/dx[x³] = 3x²",
+    "priority": 10,
+    "steps": [
+      "Step 1: Identify power n = 3",
+      "Step 2: Apply power rule: d/dx[x^n] = n·x^(n-1)",
+      "Step 3: Substitute n = 3: 3·x^(3-1) = 3x²",
+      "RESPOSTA: $$ \\frac{d}{dx}[x^3] = 3x^2 $$"
+    ],
+    "example": "d/dx x^3 = 3x^2"
+  },
+  {
+    "id": "derivative_power_rule_x4",
+    "match": ["d/dx x^4", "derivative of x^4", "d(x^4)/dx"],
+    "type": "derivative",
+    "hint": "d/dx[x⁴] = 4x³",
+    "priority": 10,
+    "steps": [
+      "Step 1: Identify power n = 4",
+      "Step 2: Apply power rule: d/dx[x^n] = n·x^(n-1)",
+      "Step 3: Substitute n = 4: 4·x^(4-1) = 4x³",
+      "RESPOSTA: $$ \\frac{d}{dx}[x^4] = 4x^3 $$"
+    ]
+  },
+  {
+    "id": "derivative_power_rule_x5",
+    "match": ["d/dx x^5", "derivative of x^5", "d(x^5)/dx"],
+    "type": "derivative",
+    "hint": "d/dx[x⁵] = 5x⁴",
+    "priority": 10,
+    "steps": [
+      "Step 1: Identify power n = 5",
+      "Step 2: Apply power rule: d/dx[x^n] = n·x^(n-1)",
+      "Step 3: Substitute n = 5: 5·x^(5-1) = 5x⁴",
+      "RESPOSTA: $$ \\frac{d}{dx}[x^5] = 5x^4 $$"
+    ]
+  },
+  {
+    "id": "derivative_power_rule_xn",
+    "match": ["d/dx x^n", "derivative of x^n", "d(x^n)/dx"],
+    "type": "derivative",
+    "hint": "d/dx[x^n] = n·x^(n-1)",
+    "priority": 9,
+    "steps": [
+      "Step 1: Apply power rule for general exponent n",
+      "Step 2: d/dx[x^n] = n·x^(n-1)",
+      "Step 3: Valid for any real number n",
+      "RESPOSTA: $$ \\frac{d}{dx}[x^n] = n x^{n-1} $$"
+    ]
+  },
+  {
+    "id": "integral_power_rule_x2",
+    "match": ["∫x^2 dx", "integral of x^2", "integrate x^2", "∫ x² dx"],
+    "type": "integral",
+    "hint": "∫x² dx = x³/3 + C",
+    "priority": 9,
+    "steps": [
+      "Step 1: Identify power n = 2",
+      "Step 2: Apply power rule: ∫x^n dx = x^(n+1)/(n+1) + C",
+      "Step 3: Substitute n = 2: x^(2+1)/(2+1) = x³/3",
+      "Step 4: Add constant of integration",
+      "RESPOSTA: $$ \\int x^2 dx = \\frac{x^3}{3} + C $$"
+    ]
+  },
+    
+  {
+    "id": "integral_power_rule_x3",
+    "match": ["∫x^3 dx", "integral of x^3", "integrate x^3", "∫ x³ dx"],
+    "type": "integral",
+    "hint": "∫x³ dx = x⁴/4 + C",
+    "priority": 9,
+    "steps": [
+      "Step 1: Identify power n = 3",
+      "Step 2: Apply power rule: ∫x^n dx = x^(n+1)/(n+1) + C",
+      "Step 3: Substitute n = 3: x^(3+1)/(3+1) = x⁴/4",
+      "Step 4: Add constant of integration",
+      "RESPOSTA: $$ \\int x^3 dx = \\frac{x^4}{4} + C $$"
+    ]
+  },
+  {
+    "id": "integral_power_rule_xn",
+    "match": ["∫x^n dx", "integral of x^n", "integrate x^n"],
+    "type": "integral",
+    "hint": "∫x^n dx = x^(n+1)/(n+1) + C, n ≠ -1",
+    "priority": 8,
+    "steps": [
+      "Step 1: Apply power rule for integration",
+      "Step 2: ∫x^n dx = x^(n+1)/(n+1) + C",
+      "Step 3: Valid for n ≠ -1",
+      "RESPOSTA: $$ \\int x^n dx = \\frac{x^{n+1}}{n+1} + C \\quad (n \\neq -1) $$"
+    ]
+  },
+  {
+    "id": "integral_1_over_x",
+    "match": ["∫1/x dx", "∫ dx/x", "integral of 1/x", "integrate 1/x", "∫ 1/x dx"],
+    "type": "integral",
+    "hint": "∫1/x dx = ln|x| + C",
+    "priority": 10,
+    "steps": [
+      "Step 1: Recognize standard logarithmic form",
+      "Step 2: Apply rule: ∫1/x dx = ln|x| + C",
+      "Step 3: Absolute value ensures domain x > 0 or x < 0",
+      "RESPOSTA: $$ \\int \\frac{1}{x} dx = \\ln|x| + C $$"
+    ]
+  },
+  {
+    "id": "derivative_ln_x",
+    "match": ["d/dx ln x", "derivative of ln x", "d(ln x)/dx", "derivative ln(x)", "d/dx ln(x)"],
+    "type": "derivative",
+    "hint": "d/dx[ln x] = 1/x",
+    "priority": 10,
+    "steps": [
+      "Step 1: Recognize natural logarithm function",
+      "Step 2: Apply derivative rule: d/dx[ln x] = 1/x",
+      "Step 3: Valid for x > 0",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\ln x] = \\frac{1}{x} $$"
+    ]
+  },
+  {
+    "id": "derivative_sin",
+    "match": ["d/dx sin(x)", "derivative of sin(x)", "d(sin x)/dx", "derivative sin x", "d/dx sinx"],
+    "type": "derivative",
+    "hint": "d/dx[sin x] = cos x",
+    "priority": 10,
+    "steps": [
+      "Step 1: Recognize sine function",
+      "Step 2: Apply derivative rule: d/dx[sin x] = cos x",
+      "Step 3: Result is cosine",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\sin x] = \\cos x $$"
+    ]
+  },
+  {
+    "id": "derivative_cos",
+    "match": ["d/dx cos(x)", "derivative of cos(x)", "d(cos x)/dx", "derivative cos x", "d/dx cosx"],
+    "type": "derivative",
+    "hint": "d/dx[cos x] = -sin x",
+    "priority": 10,
+    "steps": [
+      "Step 1: Recognize cosine function",
+      "Step 2: Apply derivative rule: d/dx[cos x] = -sin x",
+      "Step 3: Note the negative sign",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\cos x] = -\\sin x $$"
+    ]
+  },
+  {
+    "id": "derivative_tan",
+    "match": ["d/dx tan(x)", "derivative of tan(x)", "d(tan x)/dx", "derivative tan x"],
+    "type": "derivative",
+    "hint": "d/dx[tan x] = sec² x",
+    "priority": 9,
+    "steps": [
+      "Step 1: Recognize tangent function",
+      "Step 2: Apply derivative rule: d/dx[tan x] = sec² x",
+      "Step 3: Alternative form: 1/cos² x",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\tan x] = \\sec^2 x $$"
+    ]
+  },
+  {
+    "id": "derivative_cot",
+    "match": ["d/dx cot(x)", "derivative of cot(x)", "d(cot x)/dx"],
+    "type": "derivative",
+    "hint": "d/dx[cot x] = -csc² x",
+    "priority": 8,
+    "steps": [
+      "Step 1: Recognize cotangent function",
+      "Step 2: Apply derivative rule: d/dx[cot x] = -csc² x",
+      "Step 3: Result is negative cosecant squared",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\cot x] = -\\csc^2 x $$"
+    ]
+  },
+  {
+    "id": "derivative_sec",
+    "match": ["d/dx sec(x)", "derivative of sec(x)", "d(sec x)/dx"],
+    "type": "derivative",
+    "hint": "d/dx[sec x] = sec x·tan x",
+    "priority": 8,
+    "steps": [
+      "Step 1: Recognize secant function",
+      "Step 2: Apply derivative rule: d/dx[sec x] = sec x·tan x",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\sec x] = \\sec x \\tan x $$"
+    ]
+  },
+  {
+    "id": "derivative_csc",
+    "match": ["d/dx csc(x)", "derivative of csc(x)", "d(csc x)/dx"],
+    "type": "derivative",
+    "hint": "d/dx[csc x] = -csc x·cot x",
+    "priority": 8,
+    "steps": [
+      "Step 1: Recognize cosecant function",
+      "Step 2: Apply derivative rule: d/dx[csc x] = -csc x·cot x",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\csc x] = -\\csc x \\cot x $$"
+    ]
+  },
+  {
+    "id": "integral_sin",
+    "match": ["∫sin(x)dx", "integral of sin(x)", "integrate sin x", "∫ sin x dx", "∫ sen x dx"],
+    "type": "integral",
+    "hint": "∫sin x dx = -cos x + C",
+    "priority": 10,
+    "steps": [
+      "Step 1: Recognize sine function",
+      "Step 2: Apply integral rule: ∫sin x dx = -cos x + C",
+      "Step 3: Add constant of integration",
+      "RESPOSTA: $$ \\int \\sin x dx = -\\cos x + C $$"
+    ]
+  },
+  {
+    "id": "integral_cos",
+    "match": ["∫cos(x)dx", "integral of cos(x)", "integrate cos x", "∫ cos x dx"],
+    "type": "integral",
+    "hint": "∫cos x dx = sin x + C",
+    "priority": 10,
+    "steps": [
+      "Step 1: Recognize cosine function",
+      "Step 2: Apply integral rule: ∫cos x dx = sin x + C",
+      "Step 3: Add constant of integration",
+      "RESPOSTA: $$ \\int \\cos x dx = \\sin x + C $$"
+    ]
+  },
+  {
+    "id": "integral_tan",
+    "match": ["∫tan(x)dx", "integral of tan(x)", "integrate tan x", "∫ tan x dx"],
+    "type": "integral",
+    "hint": "∫tan x dx = -ln|cos x| + C = ln|sec x| + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Rewrite tan x = sin x/cos x",
+      "Step 2: Use substitution u = cos x, du = -sin x dx",
+      "Step 3: ∫tan x dx = -∫du/u = -ln|u| + C",
+      "Step 4: Back-substitute: -ln|cos x| + C",
+      "RESPOSTA: $$ \\int \\tan x dx = -\\ln|\\cos x| + C = \\ln|\\sec x| + C $$"
+    ]
+  },
+  {
+    "id": "integral_cot",
+    "match": ["∫cot(x)dx", "integral of cot(x)", "integrate cot x", "∫ cot x dx"],
+    "type": "integral",
+    "hint": "∫cot x dx = ln|sin x| + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Rewrite cot x = cos x/sin x",
+      "Step 2: Use substitution u = sin x, du = cos x dx",
+      "Step 3: ∫cot x dx = ∫du/u = ln|u| + C",
+      "Step 4: Back-substitute: ln|sin x| + C",
+      "RESPOSTA: $$ \\int \\cot x dx = \\ln|\\sin x| + C $$"
+    ]
+  },
+  {
+    "id": "integral_sec",
+    "match": ["∫sec(x)dx", "integral of sec(x)", "integrate sec x", "∫ sec x dx"],
+    "type": "integral",
+    "hint": "∫sec x dx = ln|sec x + tan x| + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Multiply numerator and denominator by (sec x + tan x)",
+      "Step 2: ∫sec x dx = ∫(sec x(sec x + tan x))/(sec x + tan x) dx",
+      "Step 3: Let u = sec x + tan x, du = sec x(sec x + tan x) dx",
+      "Step 4: ∫du/u = ln|u| + C",
+      "Step 5: Back-substitute",
+      "RESPOSTA: $$ \\int \\sec x dx = \\ln|\\sec x + \\tan x| + C $$"
+    ]
+  },
+  {
+    "id": "integral_csc",
+    "match": ["∫csc(x)dx", "integral of csc(x)", "integrate csc x", "∫ csc x dx"],
+    "type": "integral",
+    "hint": "∫csc x dx = -ln|csc x + cot x| + C = ln|csc x - cot x| + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Multiply numerator and denominator by (csc x + cot x)",
+      "Step 2: Let u = csc x + cot x",
+      "Step 3: Result: ∫csc x dx = -ln|csc x + cot x| + C",
+      "RESPOSTA: $$ \\int \\csc x dx = -\\ln|\\csc x + \\cot x| + C = \\ln|\\csc x - \\cot x| + C $$"
+    ]
+  },
+  {
+    "id": "integral_sec2",
+    "match": ["∫sec^2(x)dx", "∫ sec² x dx", "integral of sec^2 x", "integrate sec^2 x"],
+    "type": "integral",
+    "hint": "∫sec² x dx = tan x + C",
+    "priority": 9,
+    "steps": [
+      "Step 1: Recognize standard form",
+      "Step 2: Apply rule: ∫sec² x dx = tan x + C",
+      "RESPOSTA: $$ \\int \\sec^2 x dx = \\tan x + C $$"
+    ]
+  },
+  {
+    "id": "integral_csc2",
+    "match": ["∫csc^2(x)dx", "∫ csc² x dx", "integral of csc^2 x"],
+    "type": "integral",
+    "hint": "∫csc² x dx = -cot x + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Recognize standard form",
+      "Step 2: Apply rule: ∫csc² x dx = -cot x + C",
+      "RESPOSTA: $$ \\int \\csc^2 x dx = -\\cot x + C $$"
+    ]
+  },
+  {
+    "id": "derivative_arcsin",
+    "match": ["d/dx arcsin(x)", "derivative of arcsin(x)", "d/dx sin^-1(x)", "derivative arcsin x"],
+    "type": "derivative",
+    "hint": "d/dx[arcsin x] = 1/√(1-x²)",
+    "priority": 8,
+    "steps": [
+      "Step 1: Recognize inverse sine function",
+      "Step 2: Apply derivative rule: d/dx[arcsin x] = 1/√(1-x²)",
+      "Step 3: Domain: |x| < 1",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\arcsin x] = \\frac{1}{\\sqrt{1-x^2}} $$"
+    ]
+  },
+  {
+    "id": "derivative_arccos",
+    "match": ["d/dx arccos(x)", "derivative of arccos(x)", "d/dx cos^-1(x)"],
+    "type": "derivative",
+    "hint": "d/dx[arccos x] = -1/√(1-x²)",
+    "priority": 8,
+    "steps": [
+      "Step 1: Recognize inverse cosine function",
+      "Step 2: Apply derivative rule: d/dx[arccos x] = -1/√(1-x²)",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\arccos x] = -\\frac{1}{\\sqrt{1-x^2}} $$"
+    ]
+  },
+  {
+    "id": "derivative_arctan",
+    "match": ["d/dx arctan(x)", "derivative of arctan(x)", "d/dx tan^-1(x)", "derivative arctan x"],
+    "type": "derivative",
+    "hint": "d/dx[arctan x] = 1/(1+x²)",
+    "priority": 8,
+    "steps": [
+      "Step 1: Recognize inverse tangent function",
+      "Step 2: Apply derivative rule: d/dx[arctan x] = 1/(1+x²)",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\arctan x] = \\frac{1}{1+x^2} $$"
+    ]
+  },
+  {
+    "id": "derivative_arccot",
+    "match": ["d/dx arccot(x)", "derivative of arccot(x)", "d/dx cot^-1(x)"],
+    "type": "derivative",
+    "hint": "d/dx[arccot x] = -1/(1+x²)",
+    "priority": 7,
+    "steps": [
+      "Step 1: Recognize inverse cotangent function",
+      "Step 2: Apply derivative rule: d/dx[arccot x] = -1/(1+x²)",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\arccot x] = -\\frac{1}{1+x^2} $$"
+    ]
+  },
+  {
+    "id": "derivative_arcsec",
+    "match": ["d/dx arcsec(x)", "derivative of arcsec(x)"],
+    "type": "derivative",
+    "hint": "d/dx[arcsec x] = 1/(|x|√(x²-1))",
+    "priority": 7,
+    "steps": [
+      "Step 1: Recognize inverse secant function",
+      "Step 2: Apply derivative rule: d/dx[arcsec x] = 1/(|x|√(x²-1))",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\arcsec x] = \\frac{1}{|x|\\sqrt{x^2-1}} $$"
+    ]
+  },
+  {
+    "id": "integral_1_over_sqrt_1_minus_x2",
+    "match": ["∫1/√(1-x^2)dx", "∫ dx/√(1-x²)", "integral of 1/sqrt(1-x^2)"],
+    "type": "integral",
+    "hint": "∫dx/√(1-x²) = arcsin x + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Recognize standard inverse trigonometric form",
+      "Step 2: Apply rule: ∫dx/√(1-x²) = arcsin x + C",
+      "RESPOSTA: $$ \\int \\frac{dx}{\\sqrt{1-x^2}} = \\arcsin x + C $$"
+    ]
+  },
+  {
+    "id": "integral_1_over_1_plus_x2",
+    "match": ["∫1/(1+x^2)dx", "∫ dx/(1+x²)", "integral of 1/(1+x^2)"],
+    "type": "integral",
+    "hint": "∫dx/(1+x²) = arctan x + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Recognize standard inverse trigonometric form",
+      "Step 2: Apply rule: ∫dx/(1+x²) = arctan x + C",
+      "RESPOSTA: $$ \\int \\frac{dx}{1+x^2} = \\arctan x + C $$"
+    ]
+  },
+  {
+    "id": "derivative_sinh",
+    "match": ["d/dx sinh(x)", "derivative of sinh x", "d(sinh x)/dx"],
+    "type": "derivative",
+    "hint": "d/dx[sinh x] = cosh x",
+    "priority": 7,
+    "steps": [
+      "Step 1: Recognize hyperbolic sine function",
+      "Step 2: Apply derivative rule: d/dx[sinh x] = cosh x",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\sinh x] = \\cosh x $$"
+    ]
+  },
+  {
+    "id": "derivative_cosh",
+    "match": ["d/dx cosh(x)", "derivative of cosh x", "d(cosh x)/dx"],
+    "type": "derivative",
+    "hint": "d/dx[cosh x] = sinh x",
+    "priority": 7,
+    "steps": [
+      "Step 1: Recognize hyperbolic cosine function",
+      "Step 2: Apply derivative rule: d/dx[cosh x] = sinh x",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\cosh x] = \\sinh x $$"
+    ]
+  },
+  {
+    "id": "derivative_tanh",
+    "match": ["d/dx tanh(x)", "derivative of tanh x", "d(tanh x)/dx"],
+    "type": "derivative",
+    "hint": "d/dx[tanh x] = sech² x",
+    "priority": 7,
+    "steps": [
+      "Step 1: Recognize hyperbolic tangent function",
+      "Step 2: Apply derivative rule: d/dx[tanh x] = sech² x",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\tanh x] = \\operatorname{sech}^2 x $$"
+    ]
+  },
+  {
+    "id": "integral_sinh",
+    "match": ["∫sinh(x)dx", "integral of sinh x", "integrate sinh x"],
+    "type": "integral",
+    "hint": "∫sinh x dx = cosh x + C",
+    "priority": 7,
+    "steps": [
+      "Step 1: Recognize hyperbolic sine function",
+      "Step 2: Apply integral rule: ∫sinh x dx = cosh x + C",
+      "RESPOSTA: $$ \\int \\sinh x dx = \\cosh x + C $$"
+    ]
+  },
+  {
+    "id": "integral_cosh",
+    "match": ["∫cosh(x)dx", "integral of cosh x", "integrate cosh x"],
+    "type": "integral",
+    "hint": "∫cosh x dx = sinh x + C",
+    "priority": 7,
+    "steps": [
+      "Step 1: Recognize hyperbolic cosine function",
+      "Step 2: Apply integral rule: ∫cosh x dx = sinh x + C",
+      "RESPOSTA: $$ \\int \\cosh x dx = \\sinh x + C $$"
+    ]
+  },
+  {
+    "id": "limit_x_to_infinity_1_over_x",
+    "match": ["lim 1/x", "limit 1/x", "lim_{x->∞} 1/x", "limit x->infinity 1/x", "lim_{x→∞} 1/x"],
+    "type": "limit",
+    "hint": "lim_{x→∞} 1/x = 0",
+    "priority": 9,
+    "steps": [
+      "Step 1: As x → ∞, denominator grows without bound",
+      "Step 2: 1 divided by increasingly large number approaches 0",
+      "RESPOSTA: $$ \\lim_{x \\to \\infty} \\frac{1}{x} = 0 $$"
+    ]
+  },
+  {
+    "id": "limit_x_to_infinity_1_over_xn",
+    "match": ["lim 1/x^n", "limit 1/x^2", "lim_{x→∞} 1/x^2", "limit 1/x³"],
+    "type": "limit",
+    "hint": "lim_{x→∞} 1/x^n = 0 for n > 0",
+    "priority": 8,
+    "steps": [
+      "Step 1: For any positive power n, x^n → ∞ as x → ∞",
+      "Step 2: Therefore 1/x^n → 0",
+      "RESPOSTA: $$ \\lim_{x \\to \\infty} \\frac{1}{x^n} = 0 \\quad (n > 0) $$"
+    ]
+  },
+  {
+    "id": "limit_x_to_0_1_over_x",
+    "match": ["lim 1/x", "limit 1/x", "lim_{x->0} 1/x", "limite 1/x quando x→0"],
+    "type": "limit",
+    "hint": "lim_{x→0} 1/x does not exist (∞ from right, -∞ from left)",
+    "priority": 9,
+    "steps": [
+      "Step 1: Check right-hand limit: lim_{x→0⁺} 1/x = +∞",
+      "Step 2: Check left-hand limit: lim_{x→0⁻} 1/x = -∞",
+      "Step 3: Left and right limits are not equal",
+      "RESPOSTA: $$ \\lim_{x \\to 0} \\frac{1}{x} \\text{ does not exist} $$"
+    ]
+  },
+  {
+    "id": "limit_constant",
+    "match": ["lim c", "limit of constant", "lim_{x->a} c", "limite constante"],
+    "type": "limit",
+    "hint": "lim_{x→a} c = c",
+    "priority": 10,
+    "steps": [
+      "Step 1: Limit of a constant is the constant itself",
+      "Step 2: Independent of the point a",
+      "RESPOSTA: $$ \\lim_{x \\to a} c = c $$"
+    ]
+  },
+  {
+    "id": "limit_x_to_a_x",
+    "match": ["lim x", "limit x", "lim_{x->a} x", "limite x quando x→a"],
+    "type": "limit",
+    "hint": "lim_{x→a} x = a",
+    "priority": 9,
+    "steps": [
+      "Step 1: As x approaches a, x approaches a",
+      "Step 2: Direct substitution works",
+      "RESPOSTA: $$ \\lim_{x \\to a} x = a $$"
+    ]
+  },
+  {
+    "id": "limit_x_to_infinity_x",
+    "match": ["lim x", "limit x", "lim_{x->∞} x", "limit x->infinity x"],
+    "type": "limit",
+    "hint": "lim_{x→∞} x = ∞",
+    "priority": 8,
+    "steps": [
+      "Step 1: As x → ∞, x grows without bound",
+      "Step 2: Limit diverges to positive infinity",
+      "RESPOSTA: $$ \\lim_{x \\to \\infty} x = \\infty $$"
+    ]
+  },
+  {
+    "id": "limit_x_to_neg_infinity_x",
+    "match": ["lim x", "limit x", "lim_{x->-∞} x"],
+    "type": "limit",
+    "hint": "lim_{x→-∞} x = -∞",
+    "priority": 8,
+    "steps": [
+      "Step 1: As x → -∞, x decreases without bound",
+      "Step 2: Limit diverges to negative infinity",
+      "RESPOSTA: $$ \\lim_{x \\to -\\infty} x = -\\infty $$"
+    ]
+  },
+  {
+    "id": "limit_x_to_infinity_xn",
+    "match": ["lim x^2", "limit x^3", "lim_{x→∞} x^2", "lim x^n"],
+    "type": "limit",
+    "hint": "lim_{x→∞} x^n = ∞ for n > 0",
+    "priority": 8,
+    "steps": [
+      "Step 1: For positive exponent n, x^n → ∞ as x → ∞",
+      "Step 2: Limit diverges to infinity",
+      "RESPOSTA: $$ \\lim_{x \\to \\infty} x^n = \\infty \\quad (n > 0) $$"
+    ]
+  },
+  {
+    "id": "limit_x_to_0_xn",
+    "match": ["lim x^2", "limit x^3", "lim_{x→0} x^2", "lim x^n as x→0"],
+    "type": "limit",
+    "hint": "lim_{x→0} x^n = 0 for n > 0",
+    "priority": 8,
+    "steps": [
+      "Step 1: For positive exponent n, x^n → 0 as x → 0",
+      "RESPOSTA: $$ \\lim_{x \\to 0} x^n = 0 \\quad (n > 0) $$"
+    ]
+  },
+  {
+    "id": "limit_x_to_infinity_e_x",
+    "match": ["lim e^x", "limit e^x", "lim_{x->∞} e^x", "limite e^x quando x→∞"],
+    "type": "limit",
+    "hint": "lim_{x→∞} e^x = ∞",
+    "priority": 8,
+    "steps": [
+      "Step 1: Exponential function grows without bound as x → ∞",
+      "Step 2: Limit diverges to infinity",
+      "RESPOSTA: $$ \\lim_{x \\to \\infty} e^x = \\infty $$"
+    ]
+  },
+  {
+    "id": "limit_x_to_neg_infinity_e_x",
+    "match": ["lim e^x", "limit e^x", "lim_{x->-∞} e^x"],
+    "type": "limit",
+    "hint": "lim_{x→-∞} e^x = 0",
+    "priority": 8,
+    "steps": [
+      "Step 1: As x → -∞, e^x decays to 0",
+      "Step 2: Exponential function approaches 0",
+      "RESPOSTA: $$ \\lim_{x \\to -\\infty} e^x = 0 $$"
+    ]
+  },
+  {
+    "id": "derivative_constant",
+    "match": ["d/dx c", "derivative of constant", "d/dx 5", "derivative of 7", "derivada constante"],
+    "type": "derivative",
+    "hint": "d/dx[c] = 0",
+    "priority": 10,
+    "steps": [
+      "Step 1: Derivative of any constant is zero",
+      "Step 2: Constant does not change with x",
+      "RESPOSTA: $$ \\frac{d}{dx}[c] = 0 $$"
+    ]
+  },
+  {
+    "id": "integral_constant",
+    "match": ["∫c dx", "integral of constant", "∫5 dx", "integrate constant", "∫ k dx"],
+    "type": "integral",
+    "hint": "∫c dx = cx + C",
+    "priority": 9,
+    "steps": [
+      "Step 1: Integral of constant c with respect to x",
+      "Step 2: Result is c·x plus constant",
+      "RESPOSTA: $$ \\int c dx = cx + C $$"
+    ]
+  },
+  {
+    "id": "derivative_sum",
+    "match": ["d/dx (f+g)", "derivative of sum", "d/dx (f(x)+g(x))", "derivada da soma"],
+    "type": "derivative",
+    "hint": "d/dx[f(x) + g(x)] = f'(x) + g'(x)",
+    "priority": 9,
+    "steps": [
+      "Step 1: Derivative of sum equals sum of derivatives",
+      "Step 2: Apply to each term separately",
+      "RESPOSTA: $$ \\frac{d}{dx}[f(x) + g(x)] = f'(x) + g'(x) $$"
+    ]
+  },
+  {
+    "id": "derivative_difference",
+    "match": ["d/dx (f-g)", "derivative of difference", "d/dx (f(x)-g(x))"],
+    "type": "derivative",
+    "hint": "d/dx[f(x) - g(x)] = f'(x) - g'(x)",
+    "priority": 9,
+    "steps": [
+      "Step 1: Derivative of difference equals difference of derivatives",
+      "RESPOSTA: $$ \\frac{d}{dx}[f(x) - g(x)] = f'(x) - g'(x) $$"
+    ]
+  },
+  {
+    "id": "derivative_constant_multiple",
+    "match": ["d/dx cf(x)", "derivative of constant times function", "d/dx kf(x)"],
+    "type": "derivative",
+    "hint": "d/dx[c·f(x)] = c·f'(x)",
+    "priority": 9,
+    "steps": [
+      "Step 1: Constant factor stays unchanged",
+      "Step 2: Derivative of function times constant",
+      "RESPOSTA: $$ \\frac{d}{dx}[c \\cdot f(x)] = c \\cdot f'(x) $$"
+    ]
+  },
+  {
+    "id": "product_rule",
+    "match": ["d/dx f(x)g(x)", "derivative of product", "product rule", "regra do produto"],
+    "type": "derivative",
+    "hint": "d/dx[f(x)g(x)] = f'(x)g(x) + f(x)g'(x)",
+    "priority": 8,
+    "steps": [
+      "Step 1: Apply product rule: derivative of first times second plus first times derivative of second",
+      "Step 2: d/dx[f·g] = f'·g + f·g'",
+      "RESPOSTA: $$ \\frac{d}{dx}[f(x)g(x)] = f'(x)g(x) + f(x)g'(x) $$"
+    ]
+  },
+  {
+    "id": "quotient_rule",
+    "match": ["d/dx f(x)/g(x)", "derivative of quotient", "quotient rule", "regra do quociente"],
+    "type": "derivative",
+    "hint": "d/dx[f/g] = (f'g - fg')/g²",
+    "priority": 8,
+    "steps": [
+      "Step 1: Apply quotient rule: (derivative of numerator times denominator minus numerator times derivative of denominator) divided by denominator squared",
+      "RESPOSTA: $$ \\frac{d}{dx}\\left[\\frac{f(x)}{g(x)}\\right] = \\frac{f'(x)g(x) - f(x)g'(x)}{[g(x)]^2} $$"
+    ]
+  },
+  {
+    "id": "chain_rule",
+    "match": ["d/dx f(g(x))", "derivative of composite", "chain rule", "regra da cadeia"],
+    "type": "derivative",
+    "hint": "d/dx[f(g(x))] = f'(g(x))·g'(x)",
+    "priority": 8,
+    "steps": [
+      "Step 1: Apply chain rule: derivative of outer function evaluated at inner function times derivative of inner function",
+      "RESPOSTA: $$ \\frac{d}{dx}[f(g(x))] = f'(g(x)) \\cdot g'(x) $$"
+    ]
+  },
+  {
+    "id": "integration_by_parts",
+    "match": ["∫u dv", "integration by parts", "integral por partes", "∫ uv' dx"],
+    "type": "integral",
+    "hint": "∫u dv = uv - ∫v du",
+    "priority": 8,
+    "steps": [
+      "Step 1: Identify u and dv",
+      "Step 2: Compute du = u' dx and v = ∫dv",
+      "Step 3: Apply formula: ∫u dv = uv - ∫v du",
+      "RESPOSTA: $$ \\int u dv = uv - \\int v du $$"
+    ]
+  },
+  {
+    "id": "lhopital_rule",
+    "match": ["lim f(x)/g(x)", "l'hôpital", "l'hopital", "regra de l'hôpital", "0/0", "∞/∞"],
+    "type": "limit",
+    "hint": "For 0/0 or ∞/∞ forms, lim f/g = lim f'/g'",
+    "priority": 8,
+    "steps": [
+      "Step 1: Verify indeterminate form (0/0 or ∞/∞)",
+      "Step 2: Apply L'Hôpital's rule: differentiate numerator and denominator separately",
+      "Step 3: Evaluate new limit",
+      "Step 4: Repeat if still indeterminate",
+      "RESPOSTA: $$ \\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)} $$"
+    ]
+  },
+  {
+    "id": "definite_integral_property",
+    "match": ["∫_a^b f(x)dx", "definite integral", "integral definida", "∫ from a to b"],
+    "type": "integral",
+    "hint": "∫ₐᵇ f(x)dx = F(b) - F(a)",
+    "priority": 9,
+    "steps": [
+      "Step 1: Find antiderivative F(x) of f(x)",
+      "Step 2: Evaluate F(b) - F(a)",
+      "Step 3: Apply Fundamental Theorem of Calculus",
+      "RESPOSTA: $$ \\int_{a}^{b} f(x) dx = F(b) - F(a) $$"
+    ]
+  },
+  {
+    "id": "definite_integral_zero_length",
+    "match": ["∫_a^a f(x)dx", "integral from a to a"],
+    "type": "integral",
+    "hint": "∫ₐᵃ f(x)dx = 0",
+    "priority": 9,
+    "steps": [
+      "Step 1: Integral over interval of zero length",
+      "Step 2: Result is always 0",
+      "RESPOSTA: $$ \\int_{a}^{a} f(x) dx = 0 $$"
+    ]
+  },
+  {
+    "id": "definite_integral_reverse_limits",
+    "match": ["∫_b^a f(x)dx", "integral from b to a where b>a"],
+    "type": "integral",
+    "hint": "∫_bᵃ f(x)dx = -∫_aᵇ f(x)dx",
+    "priority": 8,
+    "steps": [
+      "Step 1: Reversing limits changes sign",
+      "RESPOSTA: $$ \\int_{b}^{a} f(x) dx = -\\int_{a}^{b} f(x) dx $$"
+    ]
+  },
+  {
+    "id": "sum_rule_integral",
+    "match": ["∫(f+g)dx", "integral of sum", "∫ (f(x)+g(x)) dx"],
+    "type": "integral",
+    "hint": "∫[f(x)+g(x)]dx = ∫f dx + ∫g dx",
+    "priority": 9,
+    "steps": [
+      "Step 1: Integral of sum equals sum of integrals",
+      "RESPOSTA: $$ \\int [f(x) + g(x)] dx = \\int f(x) dx + \\int g(x) dx $$"
+    ]
+  },
+  {
+    "id": "constant_multiple_integral",
+    "match": ["∫cf(x)dx", "integral of constant times function", "∫ k f(x) dx"],
+    "type": "integral",
+    "hint": "∫c·f(x)dx = c·∫f(x)dx",
+    "priority": 9,
+    "steps": [
+      "Step 1: Constant factor can be pulled out of integral",
+      "RESPOSTA: $$ \\int c \\cdot f(x) dx = c \\cdot \\int f(x) dx $$"
+    ]
+  },
+  
+  {
+    "id": "limit_ln_x_x_to_0_plus",
+    "match": ["lim ln x", "limit ln x", "lim_{x→0+} ln x", "limit x->0+ ln x", "limite ln x quando x tende a 0 pela direita", "ln x quando x se aproxima de 0"],
+    "type": "limit",
+    "hint": "lim_{x→0⁺} ln x = -∞",
+    "priority": 9,
+    "steps": [
+      "Step 1: Observe the graph of y = ln x",
+      "Step 2: As x approaches 0 from the right (positive side), ln x decreases without bound",
+      "Step 3: The function has a vertical asymptote at x = 0",
+      "Step 4: Therefore the limit diverges to negative infinity",
+      "RESPOSTA: $$ \\lim_{x \\to 0^+} \\ln x = -\\infty $$"
+    ],
+    "example": "lim_{x→0⁺} ln x = -∞"
+  },
+  {
+    "id": "limit_ln_x_x_to_infinity",
+    "match": ["lim ln x", "limit ln x", "lim_{x→∞} ln x", "limit x->infinity ln x", "limite ln x quando x tende ao infinito", "ln x quando x → ∞"],
+    "type": "limit",
+    "hint": "lim_{x→∞} ln x = ∞",
+    "priority": 9,
+    "steps": [
+      "Step 1: Observe the graph of y = ln x",
+      "Step 2: As x grows without bound, ln x also grows without bound (monotonically increasing)",
+      "Step 3: Although it grows slowly, it eventually exceeds any finite number",
+      "Step 4: Therefore the limit diverges to positive infinity",
+      "RESPOSTA: $$ \\lim_{x \\to \\infty} \\ln x = \\infty $$"
+    ],
+    "example": "lim_{x→∞} ln x = ∞"
+  },
+  {
+    "id": "limit_ln_1_plus_x_over_x_x_to_0",
+    "match": ["lim ln(1+x)/x", "limit ln(1+x)/x", "lim_{x→0} ln(1+x)/x", "limite ln(1+x)/x", "limite fundamental logaritmo"],
+    "type": "limit",
+    "hint": "lim_{x→0} ln(1+x)/x = 1",
+    "priority": 9,
+    "steps": [
+      "Step 1: Recognize this as a standard fundamental limit",
+      "Step 2: Direct substitution gives 0/0 indeterminate form",
+      "Step 3: Apply L'Hôpital's rule: differentiate numerator and denominator",
+      "Step 4: d/dx[ln(1+x)] = 1/(1+x), d/dx[x] = 1",
+      "Step 5: New limit: lim_{x→0} 1/(1+x) = 1/1 = 1",
+      "Step 6: Alternative: use series expansion ln(1+x) = x - x²/2 + ...",
+      "RESPOSTA: $$ \\lim_{x \\to 0} \\frac{\\ln(1+x)}{x} = 1 $$"
+    ],
+    "example": "lim_{x→0} ln(1+x)/x = 1"
+  },
+
+  {
+    "id": "integral_e_ax_plus_b",
+    "match": ["∫e^(ax+b)dx", "integral of e^(ax+b)", "∫ exp(ax+b) dx"],
+    "type": "integral",
+    "hint": "∫e^{ax+b} dx = (1/a)e^{ax+b} + C",
+    "priority": 9,
+    "steps": [
+      "Step 1: Identify linear exponent ax+b",
+      "Step 2: Use substitution u = ax+b, du = a dx",
+      "Step 3: ∫e^u (du/a) = (1/a)e^u + C",
+      "Step 4: Back-substitute",
+      "RESPOSTA: $$ \\int e^{ax+b} dx = \\frac{1}{a} e^{ax+b} + C $$"
+    ],
+    "example": "∫e^{2x+1} dx = (1/2)e^{2x+1} + C"
+  },
+  {
+    "id": "integral_x_e_x",
+    "match": ["∫x e^x dx", "integral of x e^x", "integrate x e^x"],
+    "type": "integral",
+    "hint": "∫x e^x dx = (x-1)e^x + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Use integration by parts: u=x, dv=e^x dx",
+      "Step 2: du=dx, v=e^x",
+      "Step 3: ∫x e^x dx = x e^x - ∫e^x dx",
+      "Step 4: = x e^x - e^x + C = (x-1)e^x + C",
+      "RESPOSTA: $$ \\int x e^x dx = (x-1)e^x + C $$"
+    ]
+  },
+  {
+    "id": "integral_ln_x",
+    "match": ["∫ln x dx", "integral of ln x", "integrate ln x", "∫ ln(x) dx"],
+    "type": "integral",
+    "hint": "∫ln x dx = x ln x - x + C",
+    "priority": 9,
+    "steps": [
+      "Step 1: Use integration by parts: u=ln x, dv=dx",
+      "Step 2: du=(1/x)dx, v=x",
+      "Step 3: ∫ln x dx = x ln x - ∫x*(1/x)dx",
+      "Step 4: = x ln x - ∫dx = x ln x - x + C",
+      "RESPOSTA: $$ \\int \\ln x dx = x \\ln x - x + C $$"
+    ]
+  },
+  {
+    "id": "derivative_a_x",
+    "match": ["d/dx a^x", "derivative of a^x", "d(a^x)/dx", "derivada de a^x"],
+    "type": "derivative",
+    "hint": "d/dx[a^x] = a^x ln a",
+    "priority": 9,
+    "steps": [
+      "Step 1: Rewrite a^x = e^{x ln a}",
+      "Step 2: Apply chain rule: d/dx[e^{x ln a}] = e^{x ln a} * ln a",
+      "Step 3: = a^x ln a",
+      "RESPOSTA: $$ \\frac{d}{dx}[a^x] = a^x \\ln a $$"
+    ],
+    "example": "d/dx[2^x] = 2^x ln 2"
+  },
+  {
+    "id": "integral_a_x",
+    "match": ["∫a^x dx", "integral of a^x", "integrate a^x", "∫ a^x dx"],
+    "type": "integral",
+    "hint": "∫a^x dx = a^x / ln a + C, a>0, a≠1",
+    "priority": 9,
+    "steps": [
+      "Step 1: Rewrite a^x = e^{x ln a}",
+      "Step 2: ∫e^{x ln a} dx = (1/ln a) e^{x ln a} + C",
+      "Step 3: = a^x / ln a + C",
+      "RESPOSTA: $$ \\int a^x dx = \\frac{a^x}{\\ln a} + C \\quad (a>0, a\\neq 1) $$"
+    ],
+    "example": "∫2^x dx = 2^x/ln 2 + C"
+  },
+  {
+    "id": "derivative_log_a_x",
+    "match": ["d/dx log_a x", "derivative of log base a", "d/dx log_a(x)"],
+    "type": "derivative",
+    "hint": "d/dx[log_a x] = 1/(x ln a)",
+    "priority": 9,
+    "steps": [
+      "Step 1: Use change of base: log_a x = ln x / ln a",
+      "Step 2: d/dx[ln x / ln a] = (1/ln a)*(1/x)",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\log_a x] = \\frac{1}{x \\ln a} $$"
+    ]
+  },
+  {
+    "id": "limit_e_x_minus_1_over_x",
+    "match": ["lim (e^x-1)/x", "limit (e^x-1)/x", "lim_{x→0} (e^x-1)/x"],
+    "type": "limit",
+    "hint": "lim_{x→0} (e^x-1)/x = 1",
+    "priority": 9,
+    "steps": [
+      "Step 1: Recognize standard exponential limit",
+      "Step 2: Apply L'Hôpital's rule: derivative numerator e^x, denominator 1",
+      "Step 3: lim_{x→0} e^x/1 = 1",
+      "RESPOSTA: $$ \\lim_{x \\to 0} \\frac{e^x-1}{x} = 1 $$"
+    ]
+  },
+  {
+    "id": "limit_ln_1_plus_x_over_x",
+    "match": ["lim ln(1+x)/x", "limit ln(1+x)/x", "lim_{x→0} ln(1+x)/x"],
+    "type": "limit",
+    "hint": "lim_{x→0} ln(1+x)/x = 1",
+    "priority": 9,
+    "steps": [
+      "Step 1: Recognize standard logarithmic limit",
+      "Step 2: Apply L'Hôpital's rule: derivative numerator 1/(1+x), denominator 1",
+      "Step 3: lim_{x→0} 1/(1+x) = 1",
+      "RESPOSTA: $$ \\lim_{x \\to 0} \\frac{\\ln(1+x)}{x} = 1 $$"
+    ]
+  },
+  {
+    "id": "derivative_sin_ax",
+    "match": ["d/dx sin(ax)", "derivative of sin(ax)", "d/dx sin(2x)", "derivada sin(ax)"],
+    "type": "derivative",
+    "hint": "d/dx[sin(ax)] = a cos(ax)",
+    "priority": 10,
+    "steps": [
+      "Step 1: Apply chain rule: derivative of sin is cos",
+      "Step 2: Multiply by derivative of inner function a",
+      "Step 3: Result = a cos(ax)",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\sin(ax)] = a \\cos(ax) $$"
+    ],
+    "example": "d/dx sin(3x) = 3 cos(3x)"
+  },
+  {
+    "id": "derivative_cos_ax",
+    "match": ["d/dx cos(ax)", "derivative of cos(ax)", "d/dx cos(2x)"],
+    "type": "derivative",
+    "hint": "d/dx[cos(ax)] = -a sin(ax)",
+    "priority": 10,
+    "steps": [
+      "Step 1: Apply chain rule: derivative of cos is -sin",
+      "Step 2: Multiply by derivative of inner function a",
+      "Step 3: Result = -a sin(ax)",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\cos(ax)] = -a \\sin(ax) $$"
+    ]
+  },
+  {
+    "id": "integral_sin_ax",
+    "match": ["∫sin(ax)dx", "integral of sin(ax)", "integrate sin(ax)", "∫ sin(ax) dx"],
+    "type": "integral",
+    "hint": "∫sin(ax) dx = -(1/a) cos(ax) + C",
+    "priority": 9,
+    "steps": [
+      "Step 1: Use substitution u = ax, du = a dx",
+      "Step 2: ∫sin(u) (du/a) = -(1/a) cos(u) + C",
+      "Step 3: Back-substitute",
+      "RESPOSTA: $$ \\int \\sin(ax) dx = -\\frac{1}{a} \\cos(ax) + C $$"
+    ]
+  },
+  {
+    "id": "integral_cos_ax",
+    "match": ["∫cos(ax)dx", "integral of cos(ax)", "integrate cos(ax)"],
+    "type": "integral",
+    "hint": "∫cos(ax) dx = (1/a) sin(ax) + C",
+    "priority": 9,
+    "steps": [
+      "Step 1: Use substitution u = ax, du = a dx",
+      "Step 2: ∫cos(u) (du/a) = (1/a) sin(u) + C",
+      "Step 3: Back-substitute",
+      "RESPOSTA: $$ \\int \\cos(ax) dx = \\frac{1}{a} \\sin(ax) + C $$"
+    ]
+  },
+  {
+    "id": "derivative_sin2x",
+    "match": ["d/dx sin^2(x)", "derivative of sin^2 x", "d/dx (sin x)^2", "derivada sin²x"],
+    "type": "derivative",
+    "hint": "d/dx[sin² x] = 2 sin x cos x = sin 2x",
+    "priority": 9,
+    "steps": [
+      "Step 1: Apply chain rule: derivative of u² is 2u, with u = sin x",
+      "Step 2: 2 sin x * cos x",
+      "Step 3: Simplify using identity: 2 sin x cos x = sin 2x",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\sin^2 x] = 2\\sin x \\cos x = \\sin 2x $$"
+    ]
+  },
+  {
+    "id": "derivative_cos2x",
+    "match": ["d/dx cos^2(x)", "derivative of cos^2 x", "d/dx (cos x)^2"],
+    "type": "derivative",
+    "hint": "d/dx[cos² x] = -2 cos x sin x = -sin 2x",
+    "priority": 9,
+    "steps": [
+      "Step 1: Apply chain rule: derivative of u² is 2u, with u = cos x",
+      "Step 2: 2 cos x * (-sin x)",
+      "Step 3: = -2 sin x cos x = -sin 2x",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\cos^2 x] = -2\\cos x \\sin x = -\\sin 2x $$"
+    ]
+  },
+  {
+    "id": "integral_sin2x",
+    "match": ["∫sin^2(x)dx", "integral of sin^2 x", "integrate sin^2 x", "∫ sin² x dx"],
+    "type": "integral",
+    "hint": "∫sin² x dx = (x/2) - (sin 2x)/4 + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Use identity sin² x = (1 - cos 2x)/2",
+      "Step 2: ∫(1/2)dx - (1/2)∫cos 2x dx",
+      "Step 3: = x/2 - (1/2)*(sin 2x)/2 + C",
+      "Step 4: = x/2 - (sin 2x)/4 + C",
+      "RESPOSTA: $$ \\int \\sin^2 x dx = \\frac{x}{2} - \\frac{\\sin 2x}{4} + C $$"
+    ]
+  },
+  {
+    "id": "integral_cos2x",
+    "match": ["∫cos^2(x)dx", "integral of cos^2 x", "integrate cos^2 x", "∫ cos² x dx"],
+    "type": "integral",
+    "hint": "∫cos² x dx = (x/2) + (sin 2x)/4 + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Use identity cos² x = (1 + cos 2x)/2",
+      "Step 2: ∫(1/2)dx + (1/2)∫cos 2x dx",
+      "Step 3: = x/2 + (1/2)*(sin 2x)/2 + C",
+      "Step 4: = x/2 + (sin 2x)/4 + C",
+      "RESPOSTA: $$ \\int \\cos^2 x dx = \\frac{x}{2} + \\frac{\\sin 2x}{4} + C $$"
+    ]
+  },
+  {
+    "id": "derivative_arctan_ax",
+    "match": ["d/dx arctan(ax)", "derivative of arctan(ax)", "d/dx tan^-1(ax)"],
+    "type": "derivative",
+    "hint": "d/dx[arctan(ax)] = a/(1+a²x²)",
+    "priority": 8,
+    "steps": [
+      "Step 1: Apply chain rule: derivative of arctan u is 1/(1+u²)",
+      "Step 2: With u = ax, du/dx = a",
+      "Step 3: Result = a/(1+(ax)²) = a/(1+a²x²)",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\arctan(ax)] = \\frac{a}{1+a^2x^2} $$"
+    ]
+  },
+  {
+    "id": "integral_1_over_a2_plus_x2",
+    "match": ["∫1/(a^2+x^2)dx", "∫ dx/(a²+x²)", "integral of 1/(a^2+x^2)"],
+    "type": "integral",
+    "hint": "∫dx/(a²+x²) = (1/a) arctan(x/a) + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Use substitution x = a tan θ, dx = a sec²θ dθ",
+      "Step 2: Integral becomes ∫(a sec²θ)/(a² sec²θ) dθ = ∫(1/a) dθ",
+      "Step 3: = θ/a + C = (1/a) arctan(x/a) + C",
+      "RESPOSTA: $$ \\int \\frac{dx}{a^2+x^2} = \\frac{1}{a} \\arctan\\left(\\frac{x}{a}\\right) + C $$"
+    ]
+  },
+  {
+    "id": "integral_1_over_sqrt_a2_minus_x2",
+    "match": ["∫1/√(a^2-x^2)dx", "∫ dx/√(a²-x²)", "integral of 1/sqrt(a^2-x^2)"],
+    "type": "integral",
+    "hint": "∫dx/√(a²-x²) = arcsin(x/a) + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Use substitution x = a sin θ, dx = a cos θ dθ",
+      "Step 2: √(a²-a²sin²θ) = a cos θ",
+      "Step 3: Integral becomes ∫(a cos θ)/(a cos θ) dθ = ∫dθ",
+      "Step 4: = θ + C = arcsin(x/a) + C",
+      "RESPOSTA: $$ \\int \\frac{dx}{\\sqrt{a^2-x^2}} = \\arcsin\\left(\\frac{x}{a}\\right) + C $$"
+    ]
+  },
+  {
+    "id": "derivative_sqrt_x",
+    "match": ["d/dx √x", "derivative of sqrt x", "d/dx x^(1/2)", "derivada raiz de x"],
+    "type": "derivative",
+    "hint": "d/dx[√x] = 1/(2√x)",
+    "priority": 10,
+    "steps": [
+      "Step 1: Rewrite √x = x^(1/2)",
+      "Step 2: Apply power rule: (1/2)x^(-1/2)",
+      "Step 3: = 1/(2x^(1/2)) = 1/(2√x)",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\sqrt{x}] = \\frac{1}{2\\sqrt{x}} $$"
+    ]
+  },
+  {
+    "id": "integral_sqrt_x",
+    "match": ["∫√x dx", "integral of sqrt x", "integrate √x", "∫ x^(1/2) dx"],
+    "type": "integral",
+    "hint": "∫√x dx = (2/3)x^(3/2) + C",
+    "priority": 9,
+    "steps": [
+      "Step 1: Rewrite √x = x^(1/2)",
+      "Step 2: Apply power rule: ∫x^n dx = x^(n+1)/(n+1)",
+      "Step 3: n=1/2: x^(3/2)/(3/2) = (2/3)x^(3/2)",
+      "RESPOSTA: $$ \\int \\sqrt{x} dx = \\frac{2}{3}x^{3/2} + C $$"
+    ]
+  },
+  {
+    "id": "derivative_1_over_x",
+    "match": ["d/dx 1/x", "derivative of 1/x", "d/dx x^(-1)", "derivada de 1/x"],
+    "type": "derivative",
+    "hint": "d/dx[1/x] = -1/x²",
+    "priority": 10,
+    "steps": [
+      "Step 1: Rewrite 1/x = x^(-1)",
+      "Step 2: Apply power rule: -1 * x^(-2)",
+      "Step 3: = -1/x²",
+      "RESPOSTA: $$ \\frac{d}{dx}\\left[\\frac{1}{x}\\right] = -\\frac{1}{x^2} $$"
+    ]
+  },
+  {
+    "id": "integral_1_over_x2",
+    "match": ["∫1/x^2 dx", "integral of 1/x^2", "integrate 1/x²", "∫ x^(-2) dx"],
+    "type": "integral",
+    "hint": "∫x⁻² dx = -1/x + C",
+    "priority": 9,
+    "steps": [
+      "Step 1: Apply power rule: ∫x^n dx = x^(n+1)/(n+1)",
+      "Step 2: n = -2: x^(-1)/(-1)",
+      "Step 3: = -x^(-1) = -1/x + C",
+      "RESPOSTA: $$ \\int \\frac{1}{x^2} dx = -\\frac{1}{x} + C $$"
+    ]
+  },
+  {
+    "id": "limit_x_to_0_plus_ln_x",
+    "match": ["lim ln x", "limit ln x", "lim_{x→0⁺} ln x", "limite ln x quando x→0+"],
+    "type": "limit",
+    "hint": "lim_{x→0⁺} ln x = -∞",
+    "priority": 9,
+    "steps": [
+      "Step 1: Natural logarithm approaches negative infinity as x approaches 0 from the right",
+      "RESPOSTA: $$ \\lim_{x \\to 0^+} \\ln x = -\\infty $$"
+    ]
+  },
+  {
+    "id": "limit_x_to_infinity_ln_x",
+    "match": ["lim ln x", "limit ln x", "lim_{x→∞} ln x"],
+    "type": "limit",
+    "hint": "lim_{x→∞} ln x = ∞",
+    "priority": 9,
+    "steps": [
+      "Step 1: Natural logarithm grows without bound as x → ∞",
+      "RESPOSTA: $$ \\lim_{x \\to \\infty} \\ln x = \\infty $$"
+    ]
+  },
+  {
+    "id": "derivative_sec_ax",
+    "match": ["d/dx sec(ax)", "derivative of sec(ax)", "d/dx sec(2x)"],
+    "type": "derivative",
+    "hint": "d/dx[sec(ax)] = a sec(ax) tan(ax)",
+    "priority": 8,
+    "steps": [
+      "Step 1: Apply chain rule: derivative of sec u is sec u tan u",
+      "Step 2: Multiply by du/dx = a",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\sec(ax)] = a \\sec(ax) \\tan(ax) $$"
+    ]
+  },
+  {
+    "id": "integral_sec_ax_tan_ax",
+    "match": ["∫sec(ax)tan(ax)dx", "integral of sec(ax)tan(ax)"],
+    "type": "integral",
+    "hint": "∫sec(ax)tan(ax) dx = (1/a) sec(ax) + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Use substitution u = ax, du = a dx",
+      "Step 2: ∫sec u tan u (du/a) = (1/a) sec u + C",
+      "Step 3: Back-substitute",
+      "RESPOSTA: $$ \\int \\sec(ax)\\tan(ax) dx = \\frac{1}{a} \\sec(ax) + C $$"
+    ]
+  },
+  {
+    "id": "derivative_csc_ax",
+    "match": ["d/dx csc(ax)", "derivative of csc(ax)"],
+    "type": "derivative",
+    "hint": "d/dx[csc(ax)] = -a csc(ax) cot(ax)",
+    "priority": 8,
+    "steps": [
+      "Step 1: Apply chain rule: derivative of csc u is -csc u cot u",
+      "Step 2: Multiply by du/dx = a",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\csc(ax)] = -a \\csc(ax) \\cot(ax) $$"
+    ]
+  },
+  {
+    "id": "integral_csc_ax_cot_ax",
+    "match": ["∫csc(ax)cot(ax)dx", "integral of csc(ax)cot(ax)"],
+    "type": "integral",
+    "hint": "∫csc(ax)cot(ax) dx = -(1/a) csc(ax) + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Use substitution u = ax, du = a dx",
+      "Step 2: ∫csc u cot u (du/a) = -(1/a) csc u + C",
+      "RESPOSTA: $$ \\int \\csc(ax)\\cot(ax) dx = -\\frac{1}{a} \\csc(ax) + C $$"
+    ]
+  },
+  {
+    "id": "derivative_arcsin_ax",
+    "match": ["d/dx arcsin(ax)", "derivative of arcsin(ax)", "d/dx sin^-1(ax)"],
+    "type": "derivative",
+    "hint": "d/dx[arcsin(ax)] = a/√(1-a²x²)",
+    "priority": 8,
+    "steps": [
+      "Step 1: Apply chain rule: derivative of arcsin u is 1/√(1-u²)",
+      "Step 2: Multiply by du/dx = a",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\arcsin(ax)] = \\frac{a}{\\sqrt{1-a^2x^2}} $$"
+    ]
+  },
+  {
+    "id": "integral_1_over_sqrt_a2_minus_x2_with_a",
+    "match": ["∫1/√(a^2-x^2)dx", "standard arcsin integral", "integral dx/sqrt(a^2-x^2)"],
+    "type": "integral",
+    "hint": "∫dx/√(a²-x²) = arcsin(x/a) + C, |x| < |a|",
+    "priority": 8,
+    "steps": [
+      "Step 1: Recognize standard form",
+      "Step 2: Result is arcsin(x/a) + C",
+      "RESPOSTA: $$ \\int \\frac{dx}{\\sqrt{a^2-x^2}} = \\arcsin\\left(\\frac{x}{a}\\right) + C $$"
+    ]
+  },
+  {
+    "id": "limit_sin_x",
+    "match": ["lim sin x", "limit sin x", "lim_{x→a} sin x", "limite sin x"],
+    "type": "limit",
+    "hint": "lim_{x→a} sin x = sin a (by continuity)",
+    "priority": 9,
+    "steps": [
+      "Step 1: Sine function is continuous for all real x",
+      "Step 2: Direct substitution works",
+      "RESPOSTA: $$ \\lim_{x \\to a} \\sin x = \\sin a $$"
+    ]
+  },
+  {
+    "id": "limit_cos_x",
+    "match": ["lim cos x", "limit cos x", "lim_{x→a} cos x"],
+    "type": "limit",
+    "hint": "lim_{x→a} cos x = cos a (by continuity)",
+    "priority": 9,
+    "steps": [
+      "Step 1: Cosine function is continuous for all real x",
+      "Step 2: Direct substitution works",
+      "RESPOSTA: $$ \\lim_{x \\to a} \\cos x = \\cos a $$"
+    ]
+  },
+  {
+    "id": "limit_e_x",
+    "match": ["lim e^x", "limit e^x", "lim_{x→a} e^x"],
+    "type": "limit",
+    "hint": "lim_{x→a} e^x = e^a (by continuity)",
+    "priority": 9,
+    "steps": [
+      "Step 1: Exponential function is continuous for all real x",
+      "Step 2: Direct substitution works",
+      "RESPOSTA: $$ \\lim_{x \\to a} e^x = e^a $$"
+    ]
+  },
+  {
+    "id": "derivative_sin_cos_product",
+    "match": ["d/dx sin x cos x", "derivative of sinx cosx"],
+    "type": "derivative",
+    "hint": "d/dx[sin x cos x] = cos²x - sin²x = cos 2x",
+    "priority": 8,
+    "steps": [
+      "Step 1: Apply product rule: cos x * cos x + sin x * (-sin x)",
+      "Step 2: = cos²x - sin²x",
+      "Step 3: Use identity: cos²x - sin²x = cos 2x",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\sin x \\cos x] = \\cos^2 x - \\sin^2 x = \\cos 2x $$"
+    ]
+  },
+  {
+    "id": "integral_tan2x",
+    "match": ["∫tan^2 x dx", "integral of tan^2 x", "integrate tan²x"],
+    "type": "integral",
+    "hint": "∫tan² x dx = tan x - x + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Use identity tan²x = sec²x - 1",
+      "Step 2: ∫(sec²x - 1)dx = ∫sec²x dx - ∫dx",
+      "Step 3: = tan x - x + C",
+      "RESPOSTA: $$ \\int \\tan^2 x dx = \\tan x - x + C $$"
+    ]
+  },
+  {
+    "id": "integral_cot2x",
+    "match": ["∫cot^2 x dx", "integral of cot^2 x", "integrate cot²x"],
+    "type": "integral",
+    "hint": "∫cot² x dx = -cot x - x + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Use identity cot²x = csc²x - 1",
+      "Step 2: ∫(csc²x - 1)dx = ∫csc²x dx - ∫dx",
+      "Step 3: = -cot x - x + C",
+      "RESPOSTA: $$ \\int \\cot^2 x dx = -\\cot x - x + C $$"
+    ]
+  },
+  {
+    "id": "derivative_ln_ax",
+    "match": ["d/dx ln(ax)", "derivative of ln(ax)", "d/dx ln(2x)"],
+    "type": "derivative",
+    "hint": "d/dx[ln(ax)] = 1/x",
+    "priority": 9,
+    "steps": [
+      "Step 1: Use property ln(ax) = ln a + ln x",
+      "Step 2: Derivative of ln a (constant) is 0, derivative of ln x is 1/x",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\ln(ax)] = \\frac{1}{x} $$"
+    ]
+  },
+  {
+    "id": "derivative_ln_x2",
+    "match": ["d/dx ln(x^2)", "derivative of ln(x^2)", "d/dx ln(x²)"],
+    "type": "derivative",
+    "hint": "d/dx[ln(x²)] = 2/x",
+    "priority": 8,
+    "steps": [
+      "Step 1: Use property ln(x²) = 2 ln x",
+      "Step 2: Derivative: 2 * (1/x) = 2/x",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\ln(x^2)] = \\frac{2}{x} $$"
+    ]
+  },
+  {
+    "id": "derivative_e_sin_x",
+    "match": ["d/dx e^(sin x)", "derivative of e^sin x", "d/dx exp(sin x)"],
+    "type": "derivative",
+    "hint": "d/dx[e^{sin x}] = e^{sin x} cos x",
+    "priority": 8,
+    "steps": [
+      "Step 1: Apply chain rule: derivative of e^u is e^u",
+      "Step 2: Multiply by du/dx = cos x",
+      "RESPOSTA: $$ \\frac{d}{dx}[e^{\\sin x}] = e^{\\sin x} \\cos x $$"
+    ]
+  },
+  {
+    "id": "derivative_sin_e_x",
+    "match": ["d/dx sin(e^x)", "derivative of sin(e^x)", "d/dx sin(e^x)"],
+    "type": "derivative",
+    "hint": "d/dx[sin(e^x)] = e^x cos(e^x)",
+    "priority": 8,
+    "steps": [
+      "Step 1: Apply chain rule: derivative of sin u is cos u",
+      "Step 2: Multiply by du/dx = e^x",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\sin(e^x)] = e^x \\cos(e^x) $$"
+    ]
+  },
+  {
+    "id": "derivative_x_ln_x",
+    "match": ["d/dx x ln x", "derivative of x ln x", "d/dx x ln(x)"],
+    "type": "derivative",
+    "hint": "d/dx[x ln x] = ln x + 1",
+    "priority": 8,
+    "steps": [
+      "Step 1: Apply product rule: (1)*ln x + x*(1/x)",
+      "Step 2: = ln x + 1",
+      "RESPOSTA: $$ \\frac{d}{dx}[x \\ln x] = \\ln x + 1 $$"
+    ]
+  },
+  {
+    "id": "integral_ln_x_over_x",
+    "match": ["∫ln x / x dx", "integral of ln x / x", "∫ (ln x)/x dx"],
+    "type": "integral",
+    "hint": "∫(ln x)/x dx = (1/2)(ln x)² + C",
+    "priority": 8,
+    "steps": [
+      "Step 1: Use substitution u = ln x, du = (1/x)dx",
+      "Step 2: ∫u du = u²/2 + C",
+      "Step 3: = (ln x)²/2 + C",
+      "RESPOSTA: $$ \\int \\frac{\\ln x}{x} dx = \\frac{1}{2}(\\ln x)^2 + C $$"
+    ]
+  },
+  {
+    "id": "definite_integral_sin_0_to_pi",
+    "match": ["∫_0^π sin x dx", "integral from 0 to pi of sin x", "definite integral sin 0 to pi"],
+    "type": "integral",
+    "hint": "∫₀^π sin x dx = 2",
+    "priority": 9,
+    "steps": [
+      "Step 1: Antiderivative of sin x is -cos x",
+      "Step 2: Evaluate: [-cos π] - [-cos 0]",
+      "Step 3: = [-(-1)] - [-(1)] = 1 - (-1) = 2",
+      "RESPOSTA: $$ \\int_{0}^{\\pi} \\sin x dx = 2 $$"
+    ]
+  },
+  {
+    "id": "definite_integral_cos_0_to_pi",
+    "match": ["∫_0^π cos x dx", "integral from 0 to pi of cos x"],
+    "type": "integral",
+    "hint": "∫₀^π cos x dx = 0",
+    "priority": 9,
+    "steps": [
+      "Step 1: Antiderivative of cos x is sin x",
+      "Step 2: Evaluate: sin π - sin 0 = 0 - 0 = 0",
+      "RESPOSTA: $$ \\int_{0}^{\\pi} \\cos x dx = 0 $$"
+    ]
+  },
+  {
+    "id": "derivative_tanh_ax",
+    "match": ["d/dx tanh(ax)", "derivative of tanh(ax)", "d/dx tanh(2x)"],
+    "type": "derivative",
+    "hint": "d/dx[tanh(ax)] = a sech²(ax)",
+    "priority": 7,
+    "steps": [
+      "Step 1: Apply chain rule: derivative of tanh u is sech² u",
+      "Step 2: Multiply by du/dx = a",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\tanh(ax)] = a \\operatorname{sech}^2(ax) $$"
+    ]
+  },
+  {
+    "id": "integral_tanh_x",
+    "match": ["∫tanh x dx", "integral of tanh x", "integrate tanh x"],
+    "type": "integral",
+    "hint": "∫tanh x dx = ln(cosh x) + C",
+    "priority": 7,
+    "steps": [
+      "Step 1: Rewrite tanh x = sinh x / cosh x",
+      "Step 2: Use substitution u = cosh x, du = sinh x dx",
+      "Step 3: ∫du/u = ln|u| + C = ln(cosh x) + C",
+      "RESPOSTA: $$ \\int \\tanh x dx = \\ln(\\cosh x) + C $$"
+    ]
+  },
+  {
+    "id": "derivative_sech_x",
+    "match": ["d/dx sech x", "derivative of sech x", "d/dx sech(x)"],
+    "type": "derivative",
+    "hint": "d/dx[sech x] = -sech x tanh x",
+    "priority": 7,
+    "steps": [
+      "Step 1: Recall sech x = 1/cosh x",
+      "Step 2: Apply derivative rule or memorize",
+      "RESPOSTA: $$ \\frac{d}{dx}[\\operatorname{sech} x] = -\\operatorname{sech} x \\tanh x $$"
+    ]
+  },
+  {
+    "id": "integral_sech2_x",
+    "match": ["∫sech^2 x dx", "integral of sech^2 x", "integrate sech²x"],
+    "type": "integral",
+    "hint": "∫sech² x dx = tanh x + C",
+    "priority": 7,
+    "steps": [
+      "Step 1: Recognize derivative of tanh x is sech² x",
+      "Step 2: Therefore integral of sech² x is tanh x + C",
+      "RESPOSTA: $$ \\int \\operatorname{sech}^2 x dx = \\tanh x + C $$"
+    ]
+  },
+  {
+    "id": "limit_x_to_0_x_sin_x",
+    "match": ["lim x sin(1/x)", "limit x sin(1/x)", "lim_{x→0} x sin(1/x)"],
+    "type": "limit",
+    "hint": "lim_{x→0} x sin(1/x) = 0 (squeeze theorem)",
+    "priority": 8,
+    "steps": [
+      "Step 1: Note that |sin(1/x)| ≤ 1 for all x ≠ 0",
+      "Step 2: Thus |x sin(1/x)| ≤ |x|",
+      "Step 3: As x→0, |x|→0, so by squeeze theorem limit = 0",
+      "RESPOSTA: $$ \\lim_{x \\to 0} x \\sin\\left(\\frac{1}{x}\\right) = 0 $$"
+    ]
+  },
+  {
+    "id": "limit_x_to_infinity_sin_x_over_x",
+    "match": ["lim sin x / x", "limit sin(x)/x as x→∞", "lim_{x→∞} sin x / x"],
+    "type": "limit",
+    "hint": "lim_{x→∞} sin x / x = 0",
+    "priority": 8,
+    "steps": [
+      "Step 1: Note that |sin x| ≤ 1",
+      "Step 2: Thus |sin x / x| ≤ 1/|x|",
+      "Step 3: As x→∞, 1/x→0, so limit = 0",
+      "RESPOSTA: $$ \\lim_{x \\to \\infty} \\frac{\\sin x}{x} = 0 $$"
+    ]
+  },
+  {
+    "id": "derivative_x_x",
+    "match": ["d/dx x^x", "derivative of x^x", "d/dx x^x"],
+    "type": "derivative",
+    "hint": "d/dx[x^x] = x^x (ln x + 1)",
+    "priority": 7,
+    "steps": [
+      "Step 1: Write x^x = e^{x ln x}",
+      "Step 2: Derivative = e^{x ln x} * d/dx[x ln x]",
+      "Step 3: d/dx[x ln x] = ln x + 1",
+      "Step 4: Result = x^x (ln x + 1)",
+      "RESPOSTA: $$ \\frac{d}{dx}[x^x] = x^x (\\ln x + 1) $$"
+    ]
+  },
+   
+  {
+    "id": "limit_ln_x_x_to_plus_infinity",
+    "match": ["lim ln x", "limit ln x", "lim_{x→+∞} ln x", "limit x->+infinity ln x", "ln x as x approaches infinity", "limit of ln x as x goes to infinity"],
+    "type": "limit",
+    "hint": "lim_{x→+∞} ln x = +∞",
+    "priority": 9,
+    "steps": [
+      "Step 1: The natural logarithm function ln x is defined for x > 0",
+      "Step 2: As x → +∞ (x grows without bound), ln x also grows without bound",
+      "Step 3: Although it grows slowly, it eventually exceeds any finite number",
+      "Step 4: Therefore the limit diverges to positive infinity",
+      "RESPOSTA: $$ \\lim_{x \\to +\\infty} \\ln x = +\\infty $$"
+    ],
+    "example": "lim_{x→+∞} ln x = +∞"
+  },
+  {
+    "id": "limit_ln_x_x_to_minus_infinity",
+    "match": ["lim ln x", "limit ln x", "lim_{x→-∞} ln x", "limit x->-infinity ln x", "ln x as x approaches negative infinity", "limit of ln x as x goes to -∞"],
+    "type": "limit",
+    "hint": "lim_{x→-∞} ln x does not exist (undefined for x ≤ 0 in real numbers)",
+    "priority": 9,
+    "steps": [
+      "Step 1: The domain of ln x is x > 0 (positive real numbers only)",
+      "Step 2: As x → -∞, we are considering negative values",
+      "Step 3: ln x is not defined for x ≤ 0 in the real number system",
+      "Step 4: Therefore the limit does not exist in the real context",
+      "RESPOSTA: $$ \\lim_{x \\to -\\infty} \\ln x \\text{ does not exist (function undefined for } x \\leq 0 \\text{ in } \\mathbb{R}) $$"
+    ],
+    "example": "lim_{x→-∞} ln x does not exist"
+  },
+    {
+    "id": "bhaskara_quadratic_formula",
+    "match": ["bhaskara", "quadratic formula", "x = (-b ± √(b²-4ac))/2a", "solve quadratic equation", "formula de bhaskara", "equação do segundo grau", "ax² + bx + c = 0"],
+    "type": "formula",
+    "hint": "For ax² + bx + c = 0, x = [-b ± √(b² - 4ac)] / (2a)",
+    "priority": 10,
+    "steps": [
+      "Step 1: Identify coefficients a, b, c in the quadratic equation ax² + bx + c = 0",
+      "Step 2: Calculate the discriminant: Δ = b² - 4ac",
+      "Step 3: Apply Bhaskara's formula: x = [-b ± √(b² - 4ac)] / (2a)",
+      "Step 4: If Δ > 0: two distinct real roots",
+      "Step 5: If Δ = 0: one real root (double root)",
+      "Step 6: If Δ < 0: two complex conjugate roots",
+      "RESPOSTA: $$ x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} $$"
+    ],
+    "example": "For x² - 5x + 6 = 0: a=1, b=-5, c=6 → x = (5 ± √(25-24))/2 = (5 ± 1)/2 → x = 3 or x = 2"
+  },
+  {
+    "id": "bhaskara_discriminant_analysis",
+    "match": ["discriminant", "delta bhaskara", "b² - 4ac", "nature of roots", "tipo de raízes", "Δ = b²-4ac"],
+    "type": "formula",
+    "hint": "Δ = b² - 4ac determines the nature of roots",
+    "priority": 9,
+    "steps": [
+      "Step 1: Calculate the discriminant Δ = b² - 4ac",
+      "Step 2: If Δ > 0: equation has two distinct real roots",
+      "Step 3: If Δ = 0: equation has one real double root (roots are equal)",
+      "Step 4: If Δ < 0: equation has two complex conjugate roots",
+      "Step 5: The sign of Δ also affects factoring and graphing (parabola x-intercepts)",
+      "RESPOSTA: $$ \\Delta = b^2 - 4ac \\begin{cases} > 0 & \\text{two distinct real roots} \\\\ = 0 & \\text{one real double root} \\\\ < 0 & \\text{two complex roots} \\end{cases} $$"
+    ],
+    "example": "For x² + 2x + 5 = 0: Δ = 4 - 20 = -16 < 0 → two complex roots: x = -1 ± 2i"
+  },
+  {
+    "id": "bhaskara_simplified_roots_sum_product",
+    "match": ["sum of roots", "product of roots", "soma das raízes", "produto das raízes", "x1 + x2", "x1 * x2", "Vieta's formulas"],
+    "type": "formula",
+    "hint": "For ax² + bx + c = 0: sum = -b/a, product = c/a",
+    "priority": 9,
+    "steps": [
+      "Step 1: Given quadratic equation ax² + bx + c = 0 with roots x₁ and x₂",
+      "Step 2: Sum of roots: x₁ + x₂ = -b/a",
+      "Step 3: Product of roots: x₁ · x₂ = c/a",
+      "Step 4: These are known as Vieta's formulas (derived from Bhaskara)",
+      "Step 5: Useful for finding roots without solving completely or for checking answers",
+      "RESPOSTA: $$ x_1 + x_2 = -\\frac{b}{a} \\qquad x_1 \\cdot x_2 = \\frac{c}{a} $$"
+    ],
+    "example": "For 2x² - 6x + 4 = 0: sum = -(-6)/2 = 3, product = 4/2 = 2 → roots are 1 and 2"
+  }
+]
